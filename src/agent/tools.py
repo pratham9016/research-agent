@@ -1,0 +1,229 @@
+"""The agent's three tools.
+
+A tool is a normal Python function. Two rules:
+1. Check every input yourself. Never trust what the model sends.
+2. On a mistake, RETURN {"error": "..."} instead of crashing. The model reads the
+   error and can fix its next call. A crash would end the whole run.
+"""
+import ast
+import csv
+import operator
+import sys
+from datetime import date
+from pathlib import Path
+
+from . import config
+from .config import PRICES_CSV, RAG_SRC, TICKERS
+
+MAX_TEXT = 1200  # characters of each filing passage we hand to the model
+
+
+# ---------------------------------------------------------------- helpers
+def _clean_ticker(ticker):
+    """Return an upper-case ticker if it is one of ours, else None."""
+    if not isinstance(ticker, str):
+        return None
+    t = ticker.strip().upper()
+    return t if t in config.TICKERS else None
+
+
+def _bad_ticker(ticker):
+    return {"error": f"unknown ticker {ticker!r}. Use one of: {', '.join(config.TICKERS)}"}
+
+
+# ----------------------------------------------------- tool 1: search_filings
+def _real_retrieve(query, ticker, year, k):
+    """Call the Project 5 retriever (company name stripped + reranker)."""
+    if str(RAG_SRC) not in sys.path:
+        sys.path.insert(0, str(RAG_SRC))
+    # The database password lives in the RAG project's .env, so load it by full path.
+    from dotenv import load_dotenv
+
+    load_dotenv(RAG_SRC.parents[1] / ".env")
+    from pipeline import retrieve_final  # lives in rag-eval-sec/src/rag
+
+    return retrieve_final(query, ticker, year, k)
+
+
+_retrieve = _real_retrieve  # tests swap this out so they don't need the database
+
+
+def search_filings(query, ticker, year=None, k=4):
+    """Search one company's 10-K filings and return the best matching passages."""
+    if not isinstance(query, str) or not query.strip():
+        return {"error": "query must be a non-empty string"}
+    t = _clean_ticker(ticker)
+    if t is None:
+        return _bad_ticker(ticker)
+    if year is not None and (not isinstance(year, int) or not 2000 <= year <= 2100):
+        return {"error": "year must be a whole number like 2026, or left out"}
+    if not isinstance(k, int) or not 1 <= k <= 8:
+        return {"error": "k must be a whole number from 1 to 8"}
+
+    hits = _retrieve(query.strip(), t, year, k)
+    if not hits:
+        return {"results": [], "note": "no passages found; try another year or different words"}
+    return {
+        "results": [
+            {"source": f"[{h['ticker']}, {h['year']}, {h['section']}]", "text": h["text"][:MAX_TEXT]}
+            for h in hits
+        ]
+    }
+
+
+# ------------------------------------------------------- tool 2: stock_stats
+def stock_stats(ticker, start, end):
+    """Price statistics for one stock between two dates (YYYY-MM-DD), using closing prices."""
+    t = _clean_ticker(ticker)
+    if t is None:
+        return _bad_ticker(ticker)
+    try:
+        d0, d1 = date.fromisoformat(start), date.fromisoformat(end)
+    except (TypeError, ValueError):
+        return {"error": "start and end must be dates written like 2025-01-31"}
+    if d0 > d1:
+        return {"error": "start must be on or before end"}
+
+    path = Path(PRICES_CSV)
+    if not path.exists():
+        return {"error": "price data file not found. Run: PYTHONPATH=src python -m agent.get_prices"}
+
+    rows = []
+    with path.open(newline="") as f:
+        for r in csv.DictReader(f):
+            if r["ticker"] == t and d0 <= date.fromisoformat(r["date"]) <= d1:
+                rows.append(r)
+    if not rows:
+        return {"error": f"no price rows for {t} between {start} and {end}"}
+
+    rows.sort(key=lambda r: r["date"])
+    closes = [float(r["close"]) for r in rows]
+    volumes = [float(r["volume"]) for r in rows]
+    return {
+        "ticker": t,
+        "first_date": rows[0]["date"],
+        "last_date": rows[-1]["date"],
+        "first_close": round(closes[0], 2),
+        "last_close": round(closes[-1], 2),
+        "percent_change": round((closes[-1] / closes[0] - 1) * 100, 2),
+        "high_close": round(max(closes), 2),
+        "low_close": round(min(closes), 2),
+        "avg_daily_volume": int(sum(volumes) / len(volumes)),
+        "trading_days": len(rows),
+    }
+
+
+# -------------------------------------------------------- tool 3: calculator
+_BINARY = {
+    ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+    ast.Div: operator.truediv, ast.Pow: operator.pow, ast.Mod: operator.mod,
+}
+_UNARY = {ast.USub: operator.neg, ast.UAdd: operator.pos}
+
+
+def _eval(node):
+    """Evaluate only numbers and basic maths. Anything else is refused, so the
+    model can never make this run code (never use eval() on model output)."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+        return node.value
+    if isinstance(node, ast.BinOp) and type(node.op) in _BINARY:
+        left, right = _eval(node.left), _eval(node.right)
+        if isinstance(node.op, ast.Pow) and abs(right) > 100:
+            raise ValueError("exponent too large (the limit is 100)")
+        return _BINARY[type(node.op)](left, right)
+    if isinstance(node, ast.UnaryOp) and type(node.op) in _UNARY:
+        return _UNARY[type(node.op)](_eval(node.operand))
+    raise ValueError("only numbers and + - * / ** % ( ) are allowed")
+
+
+def calculator(expression):
+    """Evaluate arithmetic like '(402.8 - 350) / 350 * 100'."""
+    if not isinstance(expression, str) or not expression.strip():
+        return {"error": "expression must be a non-empty string like '(10 - 8) / 8 * 100'"}
+    if len(expression) > 200:
+        return {"error": "expression is too long (the limit is 200 characters)"}
+    try:
+        value = _eval(ast.parse(expression.strip(), mode="eval").body)
+    except ZeroDivisionError:
+        return {"error": "division by zero"}
+    except OverflowError:
+        return {"error": "number too large"}
+    except (SyntaxError, ValueError) as e:
+        return {"error": f"cannot calculate that: {e}"}
+    return {"result": round(value, 6) if isinstance(value, float) else value}
+
+
+# ------------------------------------------- what the model sees, and the router
+TOOL_FUNCS = {"search_filings": search_filings, "stock_stats": stock_stats, "calculator": calculator}
+
+TOOL_SCHEMAS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "search_filings",
+            "description": (
+                "Search a company's SEC 10-K filings (business, risks, financial results). "
+                "Use this for facts about the company, such as revenue, segments, risks, or leadership."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "What to look for, in plain words"},
+                    "ticker": {"type": "string", "description": "One of: " + ", ".join(TICKERS)},
+                    "year": {"type": "integer", "description": "Filing year, e.g. 2026. Leave out to search all."},
+                    "k": {"type": "integer", "description": "How many passages to return (1 to 8). Default 4."},
+                },
+                "required": ["query", "ticker"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "stock_stats",
+            "description": (
+                "Get price statistics for a stock between two dates: first and last closing price, "
+                "percent change, high, low and average volume. Use this for how a stock moved."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "ticker": {"type": "string", "description": "One of: " + ", ".join(TICKERS)},
+                    "start": {"type": "string", "description": "Start date, YYYY-MM-DD"},
+                    "end": {"type": "string", "description": "End date, YYYY-MM-DD"},
+                },
+                "required": ["ticker", "start", "end"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "calculator",
+            "description": (
+                "Do arithmetic exactly. ALWAYS use this for percentages, growth rates and differences "
+                "instead of calculating in your head."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {"expression": {"type": "string", "description": "e.g. (402.8 - 350.0) / 350.0 * 100"}},
+                "required": ["expression"],
+            },
+        },
+    },
+]
+
+
+def run_tool(name, arguments):
+    """Run one tool call from the model. Always returns a dict, never raises."""
+    fn = TOOL_FUNCS.get(name)
+    if fn is None:
+        return {"error": f"unknown tool {name!r}. Available tools: {', '.join(TOOL_FUNCS)}"}
+    if not isinstance(arguments, dict):
+        return {"error": "arguments must be an object of named values"}
+    try:
+        return fn(**arguments)
+    except TypeError as e:  # wrong or missing argument names
+        return {"error": f"bad arguments for {name}: {e}"}
+    except Exception as e:  # noqa: BLE001  (e.g. database is down)
+        return {"error": f"{name} failed: {type(e).__name__}: {e}"}
