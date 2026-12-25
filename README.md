@@ -1,6 +1,6 @@
 # Company Research Agent
 
-Ask a question about 10 public companies and a small local LLM decides which tools to use: exact numbers from the 10-K filings, a search through the filing text, stock prices, or maths. Its answer is checked by code before you see it. Everything runs on my laptop for $0.
+Ask a question about 10 public companies and a small local LLM decides which tools to use: exact numbers from the 10-K filings, a search through the filing text, stock prices, or math. Its answer is checked by code before you see it. Everything runs on my laptop for $0.
 
 In my [last project](https://github.com/pratham9016/rag-eval-sec) (RAG) the steps were always the same. Here the model picks the steps itself, so I wanted to see how often it picks right, how it fails, and what actually fixes it.
 
@@ -39,7 +39,7 @@ After that I fixed the failures it showed (see below), and the main 20 went to 2
 | `search_filings` | Searches the filing text using the retriever from my RAG project |
 | `stock_stats` | Price change, high, low and volume for one stock between two dates |
 | `compare_stocks` | Which of two stocks moved more, and by how many points |
-| `calculator` | Basic maths, without using `eval()` |
+| `calculator` | Basic math, without using `eval()` |
 
 **The numbers.** `get_financials.py` reads the tables in 20 filings with code and saves 428 numbers in `data/financials.csv`. It checks that the segments add up to total revenue.
 
@@ -49,7 +49,7 @@ After that I fixed the failures it showed (see below), and the main 20 went to 2
 
 - **Invented numbers.** I asked it to compare NVIDIA and Apple R&D. It said NVIDIA's R&D fell to $1.93 billion. It really rose 43% to $18.50 billion. This is why I added `get_financials` and the checks.
 - **Right number, wrong company.** After that it said "Netflix's revenue was $4.48 billion", which is Palantir's. My check passed it because the number was real. Now it also checks who the number belongs to.
-- **Comparing two stocks.** For "in 2025" it compared Dec 31 with Dec 31. Better instructions didn't help. Moving the maths into one tool did.
+- **Comparing two stocks.** For "in 2025" it compared Dec 31 with Dec 31. Better instructions didn't help. Moving the math into one tool did.
 - **Wrong year.** AMD's 2025 results are in the 10-K filed in 2026, but the model searched the 2025 one. Now the code picks the filing.
 - **Copied my example.** My calculator description had example numbers in it, and the model used them in a real answer.
 - **My scorer was wrong twice.** It failed a correct answer and passed one that named the wrong stock. I only found these by reading the answers.

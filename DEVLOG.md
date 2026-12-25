@@ -1,7 +1,7 @@
 Project 6: an agent that answers questions about 10 companies using filings, prices and a calculator. Did setup and wrote the tools.
 
 #24 Dec 2026
--- Welcome to my devlog!! This is my new project where I am building an LLM agent that answers any questions about companies. 
+-- Welcome to my devlog!! This is my new project where I am building an LLM agent that answers questions about 10 companies. 
 -- Difference from my last project (RAG): there the steps were fixed, here the model decides which tool to use and when.
 -- Got the 3 tools working: search_filings (uses my RAG project), stock_stats and calculator. 31 tests passed.
 -- search_filings failed with KeyError: 'DATABASE_URL'. The password is in my RAG project's .env and this project couldn't find it. Fixed by loading it with the full path.

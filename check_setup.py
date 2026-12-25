@@ -1,5 +1,5 @@
 """Stage 0 check for the research-agent project.
-Run:  python check_setup.py            (uses llama3.1:8b)
+Run:  python check_setup.py            (uses llama3.2)
       python check_setup.py qwen2.5:7b (check a different model)
 Prints PASS / WARN / FAIL for each item, with a fix for anything that is not PASS."""
 import importlib.util
@@ -10,7 +10,7 @@ import sys
 import urllib.error
 import urllib.request
 
-MODEL = sys.argv[1] if len(sys.argv) > 1 else "llama3.1:8b"
+MODEL = sys.argv[1] if len(sys.argv) > 1 else "llama3.2"
 OLLAMA = "http://localhost:11434"
 counts = {"PASS": 0, "WARN": 0, "FAIL": 0}
 
