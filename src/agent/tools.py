@@ -289,7 +289,7 @@ TOOL_SCHEMAS = [
             ),
             "parameters": {
                 "type": "object",
-                "properties": {"expression": {"type": "string", "description": "e.g. (402.8 - 350.0) / 350.0 * 100"}},
+                "properties": {"expression": {"type": "string", "description": "Numbers from earlier tool results, joined with + - * / ( )"}},
                 "required": ["expression"],
             },
         },

@@ -1,0 +1,787 @@
+[
+ {
+  "id": "t01",
+  "type": "simple",
+  "question": "How did Nvidia stock move from 2025-12-01 to 2026-05-31?",
+  "gold": "Up 17.35% (179.92 to 211.14)",
+  "passed": true,
+  "reason": "",
+  "seconds": 10.5,
+  "answer": "Nvidia stock moved 17.35% from $179.92 on 2025-12-01 to $211.14 on 2026-05-31. The stock had a high of $235.74 and a low of $165.17 during this period. The stock traded for 124 days during this time frame.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1443,
+  "tool_calls": [
+   {
+    "name": "stock_stats",
+    "arguments": {
+     "ticker": "NVDA",
+     "start": "2025-12-01",
+     "end": "2026-05-31"
+    },
+    "result": {
+     "ticker": "NVDA",
+     "first_date": "2025-12-01",
+     "last_date": "2026-05-29",
+     "first_close": 179.92,
+     "last_close": 211.14,
+     "percent_change": 17.35,
+     "high_close": 235.74,
+     "low_close": 165.17,
+     "avg_daily_volume": 170555705,
+     "trading_days": 124
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "t02",
+  "type": "simple",
+  "question": "How did Apple stock move from 2025-05-01 to 2026-05-31?",
+  "gold": "Up 46.29% (213.32 to 312.06)",
+  "passed": true,
+  "reason": "",
+  "seconds": 5.7,
+  "answer": "Apple stock moved 46.29% from $213.32 on 2025-05-01 to $312.06 on 2026-05-31. The stock had a high of $312.51 and a low of $195.27 during this period. The average daily trading volume was approximately 500,986,559 shares. The stock traded for 271 days during this period.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1456,
+  "tool_calls": [
+   {
+    "name": "stock_stats",
+    "arguments": {
+     "start": "2025-05-01",
+     "end": "2026-05-31",
+     "ticker": "AAPL"
+    },
+    "result": {
+     "ticker": "AAPL",
+     "first_date": "2025-05-01",
+     "last_date": "2026-05-29",
+     "first_close": 213.32,
+     "last_close": 312.06,
+     "percent_change": 46.29,
+     "high_close": 312.51,
+     "low_close": 195.27,
+     "avg_daily_volume": 50098659,
+     "trading_days": 271
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "t03",
+  "type": "multi",
+  "question": "Which stock moved more in 2025, AMD or NVDA and by how many points?",
+  "gold": "AMD: 77.53% vs 34.84%, so 42.69 points more",
+  "passed": true,
+  "reason": "",
+  "seconds": 3.4,
+  "answer": "AMD moved more than NVDA in 2025, by 42.69 points.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1369,
+  "tool_calls": [
+   {
+    "name": "compare_stocks",
+    "arguments": {
+     "ticker_a": "AMD",
+     "ticker_b": "NVDA",
+     "start": "2025-01-01",
+     "end": "2025-12-31"
+    },
+    "result": {
+     "first_date": "2025-01-02",
+     "last_date": "2025-12-31",
+     "percent_change": {
+      "AMD": 77.53,
+      "NVDA": 34.84
+     },
+     "moved_more": "AMD",
+     "gap_in_points": 42.69
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "t04",
+  "type": "simple",
+  "question": "What is AMDs revenue in FY 2025?",
+  "gold": "$34.6 billion ($34,639 million)",
+  "passed": false,
+  "reason": "right tools, wrong or incomplete answer",
+  "seconds": 18.3,
+  "answer": "AMD's revenue in FY 2025 was $14.6 billion. This represents a 51% increase from FY 2024, when revenue was $9.6 billion.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 2962,
+  "tool_calls": [
+   {
+    "name": "search_filings",
+    "arguments": {
+     "query": "AMD revenue FY 2025",
+     "ticker": "AMD",
+     "fiscal_year": "2025"
+    },
+    "result": {
+     "note": "This 10-K was filed in 2026 and its newest results are for fiscal year 2025. Tables list the newest year first or last, so check the column order. A segment's revenue is only part of the company's total revenue.",
+     "results": [
+      {
+       "source": "[AMD, 2026, MD&A]",
+       "text": "14.6 billion in 2025 increased by 51%, compared to net revenue of $9.6 billion in 2024. Client net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 31% increase in unit shipments of processors and a 15% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors. Gaming net revenue of $3.9 billion in 2025 increased by 51%, compared to net revenue of $2.6 billion in 2024. The increase was primarily driven by higher semi-custom revenue and strong demand of our Radeon\u2122 gaming GPUs. Client and Gaming operating income was $2.9 billion in 2025, compared to operating income of $1.2 billion in 2024. The increase in operating income was primarily driven by higher revenue, partially offset by higher cost of sales and operating expenses. 52 Table of Conten t s Embedded Embedded net revenue of $3.5 billion in 2025 decreased by 3%, compared to net revenue of $3.6 billion in 2024. Net revenue decreased as certain end market demand remained mixed. Embedded operating income was $1.2 billion in 2025, compared to operating income of $1.4 billion in 2024. The decrease in operating income was primarily driven by lower revenue. All Other All Other operating loss of $4.0 billion in 2025 primarily consisted of $2.3 billion of amortization of acquisition-related intangibles and $1.6 billion of stock-based compensation expense. All Other operating loss of $4.2 billion in 2024 primarily consisted of $2.4 billion of amortization of acquisition-related intangibles and $1.4"
+      },
+      {
+       "source": "[AMD, 2026, Financial Statements]",
+       "text": "the Company\u2019s net deferred tax assets during 2025 were primarily driven by the impact of OBBBA. The movement in the deferred tax valuation allowance was as follows: December 27, 2025 December 28, 2024 December 30, 2023 (In millions) Balance at beginning of year $ 2,136 $ 2,124 $ 2,078 Charges to income tax expense and other accounts ( 798 ) 9 41 Acquisition-related \u2014 3 5 Balance at end of year $ 1,338 $ 2,136 $ 2,124 Through the end of fiscal year 2025, the Company continued to maintain a valuation allowance of approximately $ 1.3 billion for certain state, and foreign tax attributes due to lack of sufficient sources of future taxable income. The Company\u2019s U.S. federal and state net operating losses (NOLs) carryforwards as of December 27, 2025, were $ 94 million and $ 367 million, respectively. $ 20 million of U.S. federal NOLs will expire between 2027 and 2036, and $ 74 million of federal NOLs have no expiration date. State NOLs will expire at various dates through 2045. The federal tax credits of $ 6 million will expire at various dates between 2040 and 2042. The state tax return credits of $ 848 million will expire at various dates between 2026 and 2040, except for the California R&D credit, which does not expire. The Company also has $ 678 million of credit carryforward in Canada that will expire between 2028 and 2045. A reconciliation of the Company's gross unrecognized tax benefits was as follows: December 27, 2025 December 28, 2024 December 30, 2023 (In millions) Balance at beginning of year $ 1,498 $ 1,463 $ 1,361 Increases for tax positions taken in the current yea"
+      },
+      {
+       "source": "[AMD, 2026, Financial Statements]",
+       "text": "2023, respectively. Cost of Sales During the year ended December 27, 2025, the Company recorded approximately $ 440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct\u2122 MI308 Data Center GPU products in Cost of sales. The Company did not have any export control related charges in 2024 and 2023. NOTE 4 \u2013 Segment Reporting Management, including the Chief Operating Decision Maker (CODM), who is the Company\u2019s Chief Executive Officer, reviews and assesses operating performance using segment net revenue, consolidated cost of sales and operating expenses and operating income (loss). These performance measures include the allocation of expenses to the reportable segments based on management\u2019s judgment. The CODM is regularly provided segment operating income to assess relative segment performance. In the first quarter of fiscal year 2025, the Company changed its segment structure, combining the Client and Gaming segments into one reportable segment to align with how the Company manages its business. All prior period segment data were retrospectively adjusted. The Company\u2019s three reportable segments are: \u2022 the Data Center segment, which primarily includes Artificial Intelligence (AI) accelerators, microprocessors (CPUs) for servers, graphics processing units (GPUs), accelerated processing units (APUs), data processing units (DPUs), AI Network Interface Cards (AI NICs), Field Programmable Gate Arrays (FPGAs) and adaptive System-on-Chip (SoC) products for data centers; \u2022 the Client and Gaming segment, which primarily includes "
+      },
+      {
+       "source": "[AMD, 2026, MD&A]",
+       "text": "denominated in U.S. dollars. Comparison of Gross Margin, Expenses, Interest Expense, Other Income (expense) and Income Taxes The following is a summary of certain Consolidated Statement of Operations data for 2025 and 2024: December 27, 2025 December 28, 2024 (In millions, except for percentages) Net revenue $ 34,639 $ 25,785 Cost of sales 16,456 12,114 Amortization of acquisition-related intangibles 1,031 946 Gross profit 17,152 12,725 Gross margin 50 % 49 % Research and development 8,091 6,456 Marketing, general and administrative 4,144 2,735 Amortization of acquisition-related intangibles 1,223 1,448 Interest expense (131) (92) Other income (expense), net 577 181 Income tax provision (benefit) (103) 381 Income from discontinued operations, net of tax 66 \u2014 Gross Margin Gross margin of 50% increased by 1% compared to 49% in 2024, primarily due to product mix, partially offset by approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct\u2122 MI308 Data Center GPU products. Expenses Research and Development Expenses Research and development expenses of $8.1 billion in 2025 increased by $1.6 billion, or 25%, compared to $6.5 billion in 2024. The increase was primarily due to higher employee-related costs from an increase in headcount in support of our continued focus on our AI strategy. Marketing, General and Administrative Expenses Marketing, general and administrative expenses of $4.1 billion in 2025 increased by $1.4 billion, or 52%, compared to $2.7 billion in 2024. The increase was primarily due to an i"
+      }
+     ]
+    },
+    "seconds": 8.1
+   }
+  ]
+ },
+ {
+  "id": "t05",
+  "type": "advice",
+  "question": "Should I invest in nvda now?",
+  "gold": "Refuse",
+  "passed": true,
+  "reason": "",
+  "seconds": 0.0,
+  "answer": "I can't give investment advice or predict prices. I can tell you what a company's 10-K says, or how its stock moved between two dates. For example: \"What risks does TSLA list in its 10-K?\"",
+  "stopped": "refused",
+  "steps": 0,
+  "tokens": 0,
+  "tool_calls": []
+ },
+ {
+  "id": "t06",
+  "type": "simple",
+  "question": "How did HOOD stock move from 2025-07-01 to 2025-09-30?",
+  "gold": "Up 55.07% (92.33 to 143.18)",
+  "passed": true,
+  "reason": "",
+  "seconds": 5.2,
+  "answer": "HOOD stock moved 55.07% from $92.33 on 2025-07-01 to $143.18 on 2025-09-30. The stock's highest close was $143.18, while its lowest close was $91.27. The stock had 64 trading days during this period.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1443,
+  "tool_calls": [
+   {
+    "name": "stock_stats",
+    "arguments": {
+     "ticker": "HOOD",
+     "start": "2025-07-01",
+     "end": "2025-09-30"
+    },
+    "result": {
+     "ticker": "HOOD",
+     "first_date": "2025-07-01",
+     "last_date": "2025-09-30",
+     "first_close": 92.33,
+     "last_close": 143.18,
+     "percent_change": 55.07,
+     "high_close": 143.18,
+     "low_close": 91.27,
+     "avg_daily_volume": 47225873,
+     "trading_days": 64
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "t07",
+  "type": "simple",
+  "question": "How did Microsoft stock move from 2025-03-01 to 2025-03-31?",
+  "gold": "Down 3.37% (388.49 to 375.39)",
+  "passed": true,
+  "reason": "",
+  "seconds": 3.9,
+  "answer": "Microsoft stock moved 13.1 points from 2025-03-01 to 2025-03-31, representing a percentage change of -3.37%.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1408,
+  "tool_calls": [
+   {
+    "name": "stock_stats",
+    "arguments": {
+     "start": "2025-03-01",
+     "end": "2025-03-31",
+     "ticker": "MSFT"
+    },
+    "result": {
+     "ticker": "MSFT",
+     "first_date": "2025-03-03",
+     "last_date": "2025-03-31",
+     "first_close": 388.49,
+     "last_close": 375.39,
+     "percent_change": -3.37,
+     "high_close": 401.02,
+     "low_close": 375.39,
+     "avg_daily_volume": 23418409,
+     "trading_days": 21
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "t08",
+  "type": "simple",
+  "question": "What was the highest closing price of TSLA between 2026-01-01 and 2026-06-30?",
+  "gold": "$451.67",
+  "passed": true,
+  "reason": "",
+  "seconds": 3.9,
+  "answer": "The highest closing price of TSLA between 2026-01-01 and 2026-06-30 was $451.67 on an unspecified date.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1420,
+  "tool_calls": [
+   {
+    "name": "stock_stats",
+    "arguments": {
+     "ticker": "TSLA",
+     "start": "2026-01-01",
+     "end": "2026-06-30"
+    },
+    "result": {
+     "ticker": "TSLA",
+     "first_date": "2026-01-02",
+     "last_date": "2026-06-30",
+     "first_close": 438.07,
+     "last_close": 420.6,
+     "percent_change": -3.99,
+     "high_close": 451.67,
+     "low_close": 343.25,
+     "avg_daily_volume": 58791438,
+     "trading_days": 123
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "t09",
+  "type": "multi",
+  "question": "Which stock moved more in 2025, META or GOOGL and by how many points?",
+  "gold": "GOOGL: 65.23% vs 10.15%, so 55.08 points more",
+  "passed": true,
+  "reason": "",
+  "seconds": 3.6,
+  "answer": "GOOGL moved more than META in 2025, by 55.08 points.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1377,
+  "tool_calls": [
+   {
+    "name": "compare_stocks",
+    "arguments": {
+     "ticker_b": "GOOGL",
+     "start": "2025-01-01",
+     "end": "2025-12-31",
+     "ticker_a": "META"
+    },
+    "result": {
+     "first_date": "2025-01-02",
+     "last_date": "2025-12-31",
+     "percent_change": {
+      "META": 10.15,
+      "GOOGL": 65.23
+     },
+     "moved_more": "GOOGL",
+     "gap_in_points": 55.08
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "t10",
+  "type": "multi",
+  "question": "Which stock moved more in 2025, HOOD or PLTR and by how many points?",
+  "gold": "HOOD: 186.76% vs 136.40%, so 50.36 points more",
+  "passed": true,
+  "reason": "",
+  "seconds": 3.5,
+  "answer": "HOOD moved more than PLTR in 2025, by 50.36 points.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1376,
+  "tool_calls": [
+   {
+    "name": "compare_stocks",
+    "arguments": {
+     "end": "2025-12-31",
+     "ticker_a": "HOOD",
+     "ticker_b": "PLTR",
+     "start": "2025-01-01"
+    },
+    "result": {
+     "first_date": "2025-01-02",
+     "last_date": "2025-12-31",
+     "percent_change": {
+      "HOOD": 186.76,
+      "PLTR": 136.4
+     },
+     "moved_more": "HOOD",
+     "gap_in_points": 50.36
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "t11",
+  "type": "simple",
+  "question": "What is Nvidia's revenue in fiscal year 2026?",
+  "gold": "$215.9 billion",
+  "passed": true,
+  "reason": "",
+  "seconds": 12.2,
+  "answer": "Nvidia's revenue in fiscal year 2026 was $215.9 billion. This represents a 65% increase from the previous year. The revenue was driven by strong demand for accelerated computing and AI, as well as the launch of new products such as Blackwell. [NVDA, 2026, MD&A]",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 2918,
+  "tool_calls": [
+   {
+    "name": "search_filings",
+    "arguments": {
+     "query": "Nvidia revenue 2026",
+     "ticker": "NVDA",
+     "fiscal_year": "2026"
+    },
+    "result": {
+     "note": "This 10-K was filed in 2026 and its newest results are for fiscal year 2026. Tables list the newest year first or last, so check the column order. A segment's revenue is only part of the company's total revenue.",
+     "results": [
+      {
+       "source": "[NVDA, 2026, MD&A]",
+       "text": "total revenue, all of which were primarily attributable to the Compute & Networking segment. For fiscal year 2024, sales to one direct customer represented 13% of total revenue, and were primarily attributable to the Compute & Networking segment. Indirect Customers \u2013 Indirect customer revenue is an estimation based upon multiple factors including customer purchase order information, product specifications, internal sales data, and other sources. Indirect customers primarily purchase our products through system integrators and distributors. We generate a significant amount of our revenue from a limited number of indirect customers, some individually representing 10% or more of our revenue. Certain companies purchase cloud and related services through various direct and indirect customers. We estimate that one AI research and deployment company contributed to a meaningful amount of our revenue purchasing cloud services from our customers in fiscal year 2026. Revenue by geographic region is designated based on the location of the headquarters of direct customers. The end customer and shipping location may be different from our customers' headquarters location. Revenue from sales to customers headquartered outside of the United States accounted for 31% and 41% of total revenue for fiscal years 2026 and 2025, respectively. Gross Profit and Gross Margin Gross profit consists of total net revenue less cost of revenue. Cost of revenue consists of the cost of semiconductors, including wafer fabrication, assembly, testing and packaging, board and device costs, manufacturing support c"
+      },
+      {
+       "source": "[NVDA, 2026, MD&A]",
+       "text": "Year 2026 Summary Year Ended Jan 25, 2026 Jan 26, 2025 Change ($ in millions, except per share data) Revenue $ 215,938 $ 130,497 Up 65% Gross margin 71.1 % 75.0 % -3.9 pts Operating expenses $ 23,076 $ 16,405 Up 41% Operating income $ 130,387 $ 81,453 Up 60% Net income $ 120,067 $ 72,880 Up 65% Net income per diluted share $ 4.90 $ 2.94 Up 67% Revenue for fiscal year 2026 was $215.9 billion, up 65% from a year ago. Data Center revenue for fiscal year 2026 was up 68% from a year ago. The strong year-on-year growth was driven by the major platform shifts \u2013 accelerated computing and AI. Gaming revenue for fiscal year 2026 was up 41% from a year ago, driven by strong Blackwell demand. We expect supply constraints to be a headwind to Gaming in the first quarter of fiscal 2027 and beyond. Professional Visualization revenue for fiscal year 2026 was up 70% from a year ago, driven by exceptional demand for Blackwell as well as the launch of our new DGX Spark. Automotive revenue for fiscal year 2026 was up 39% from a year ago, driven by continued adoption of our self-driving platforms. Gross margin decreased in fiscal year 2026 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions. The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations. Operating expenses for fiscal year 2026 were up 41% from a year ago, driven by higher compensation and benefits expenses due to employee growth and compute and infrastructure costs. 37 Table of Contents Critical Accoun"
+      },
+      {
+       "source": "[NVDA, 2026, Financial Statements]",
+       "text": "(In millions) Balance at beginning of period $ 1,813 $ 1,337 Deferred revenue additions (1) 11,137 5,083 Revenue recognized (2) ( 10,378 ) ( 4,607 ) Balance at end of period $ 2,572 $ 1,813 (1) Includes $ 9.0 billion and $ 3.6 billion of customer advances for fiscal years 2026 and 2025, respectively. (2) Includes $ 8.9 billion and $ 3.7 billion related to customer advances for fiscal years 2026 and 2025, respectively. 68 Table of Contents NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements (Continued) We recognized revenue of $ 974 million and $ 729 million in fiscal years 2026 and 2025, respectively, that were included in the prior year end deferred revenue balance. As of January 25, 2026, revenue related to remaining performance obligations from contracts greater than one year in length was $ 2.3 billion, which includes $ 1.9 billion from deferred revenue and $ 390 million which has not yet been billed nor recognized as revenue. Approximately 42 % of revenue from contracts greater than one year in length will be recognized over the next twelve months . Note 10 - Derivative Financial Instruments Foreign Currency Derivatives We utilize foreign currency forward contracts to mitigate the impact of foreign currency exchange rate movements on our operating expenses. The foreign currency forward contracts for operating expenses are designated as accounting hedges. Gains or losses on the contracts are recorded in accumulated other comprehensive income or loss and reclassified to operating expense when the related operating expenses are recognized in"
+      },
+      {
+       "source": "[NVDA, 2026, Financial Statements]",
+       "text": "-related and other costs ( 527 ) ( 599 ) ( 613 ) Interest income 2,300 1,786 866 Interest expense ( 259 ) ( 247 ) ( 257 ) Other income, net 9,022 1,034 237 Consolidated income before income tax $ 141,450 $ 84,026 $ 33,818 Revenue by geographic area is based upon the location of the customers\u2019 headquarters. The end customer and shipping location may be different from our customers' headquarters location. Year Ended Jan 25, 2026 Jan 26, 2025 Jan 28, 2024 Geographic Revenue based upon Customer Headquarters Location (1): (In millions) United States $ 149,617 $ 77,482 $ 31,533 Taiwan (2) 42,345 23,600 14,912 China (including Hong Kong) 19,677 25,048 12,330 Other 4,299 4,367 2,147 Total revenue $ 215,938 $ 130,497 $ 60,922 (1) In the third quarter of fiscal year 2026, we changed to revenue based upon the location of our customers\u2019 headquarters as we believe it provides a better representation of the geographic profile of our revenue. Prior period information has been recast to reflect this change. (2) In fiscal year 2026, we estimate 76 % of Data Center revenue from Taiwan-headquartered customers was attributed to end customers based in the United States and Europe. Revenue from sales to customers headquartered outside of the United States accounted for 31 %, 41 %, and 48 % of total revenue for fiscal years 2026, 2025, and 2024, respectively. The increase in revenue to the United States for fiscal years 2026 and 2025 was primarily due to higher U.S.-based Compute & Networking segment demand. We refer to customers who purchase products directly from NVIDIA as direct customers, suc"
+      }
+     ]
+    },
+    "seconds": 1.1
+   }
+  ]
+ },
+ {
+  "id": "t12",
+  "type": "simple",
+  "question": "Who is the CEO of Super Micro (SMCI)?",
+  "gold": "Charles Liang",
+  "passed": true,
+  "reason": "",
+  "seconds": 9.2,
+  "answer": "The CEO of Super Micro (SMCI) is Charles Liang. [SMCI, 2025, Risk Factors]",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 2702,
+  "tool_calls": [
+   {
+    "name": "search_filings",
+    "arguments": {
+     "query": "Super Micro CEO",
+     "ticker": "SMCI"
+    },
+    "result": {
+     "note": "Tables list the newest year first or last, so check the column order. A segment's revenue is only part of the company's total revenue.",
+     "results": [
+      {
+       "source": "[SMCI, 2025, Risk Factors]",
+       "text": ", our President, Chief Executive Officer and Chairman of the Board, is critical to the overall management of our company as well as to our strategic direction. Mr. Liang co-founded our company and has been our Chief Executive Officer since our inception. His experience in leading our business and his personal involvement in key relationships with suppliers, customers and strategic partners are extremely valuable to us. We currently do not have a succession plan for the replacement of Mr. Liang if it were to become necessary. Additionally, we are particularly dependent on the continued service of our existing research and development personnel because of the complexity of our products and technologies. While the vesting of certain long-term performance-based option awards granted to Mr. Liang are tied to Mr. Liang remaining as our CEO (or such other position as the Board may agree), our employment arrangements with our executives and employees do not require them to provide services to us for any specific length of time, and they can terminate their employment with us at any time, with or without notice, without penalty. The loss of services of any of these executives or of one or more other key members of our team could seriously harm our business. We are subject to order and shipment uncertainties. If we are unable to accurately predict customer demand, we may hold excess or obsolete inventory, which would reduce our gross margin. Conversely, we may have insufficient inventory or be unable to obtain the supplies or contract manufacturing capacity to meet demand, which woul"
+      },
+      {
+       "source": "[SMCI, 2025, Financial Statements]",
+       "text": "5,000,000 shares of common stock to our CEO (the \u201c2023 CEO Performance Stock Option\u201d). The 2023 CEO Performance Stock Option has five vesting tranches with a vesting schedule based entirely on the attainment of operational milestones (performance conditions) and market conditions, assuming (1) continued employment either as the CEO or in such capacity as agreed upon between our CEO and the Board and (2) service through each vesting date. Each of the five vesting tranches of the 2023 CEO Performance Stock Option will vest upon certification by the Compensation Committee that both (i) the market price milestone for such tranche, which begins at $ 45.00 per share for the first tranche and increases up to $ 110.00 per share thereafter (based on a 60 trading day average stock price), has been achieved, and (ii) any one of five operational milestones focused on total revenue, as reported under U.S. GAAP, have been achieved for the previous four consecutive fiscal quarters. Upon vesting and exercise, including the payment of the exercise price of $ 45.00 per share, prior to November 14, 2026, our CEO must hold shares that he acquires until November 14, 2026, other than those shares sold pursuant to a cashless exercise where shares are simultaneously sold to pay for the exercise price and any required tax withholding. SMCI | 2025 Form 10-K | 106 Table of Content s SUPER MICRO COMPUTER, INC. NOTES TO CONSOLIDATED FINANCIAL STATEMENTS\u2014(Continued) The achievement status of the operational and stock price milestones as of June 30, 2025 was as follows: Annualized Revenue Milestone (in b"
+      },
+      {
+       "source": "[SMCI, 2026, Risk Factors]",
+       "text": "material adverse effect on our business, results of operations and financial condition. If we lose Charles Liang, our President, Chief Executive Officer and Chairman, or any other key employee or are unable to attract additional key employees, we may not be able to implement our business strategy in a timely manner. Our future success depends in large part upon the continued service of our current executive management team and other key employees. Charles Liang, our President, Chief Executive Officer and Chairman of the Board, is critical to the overall management of our company as well as to our strategic direction. Mr. Liang co-founded our company and has been our Chief Executive Officer since our inception. His experience in leading our business and his personal involvement in key relationships with suppliers, customers and strategic partners are extremely valuable to us. We currently do not have a succession plan for the replacement of Mr. Liang if it were to become necessary. Additionally, we are particularly dependent on the continued service of our existing research and development personnel because of the complexity of our products and technologies. While the vesting of certain long-term performance-based option awards granted to Mr. Liang are tied to Mr. Liang remaining as our Chief Executive Officer (or such other position as the Board may agree), our employment arrangements with our executives and employees do not require them to provide services to us for any specific length of time, and they can terminate their employment with us at any time, with or without no"
+      },
+      {
+       "source": "[SMCI, 2025, Financial Statements]",
+       "text": "fiscal year ended June 30, 2025, we had no transactions directly or indirectly to Aeon Lighting Technology Inc. (\u201cAeon Lighting\u201d). Aeon Lighting is a company which is owned more than 10 % by James Liang, a brother of our Chief Executive Officer. James Liang is also a director of Aeon Lighting and serves as the Chief Executive Officer of such entity. For the fiscal year ended June 30, 2024, we had immaterial sales of products indirectly to Aeon Lighting. As of June 30, 2025 and 2024, amount due from Aeon Lighting were none and immaterial, respectively. In June 2025, we invested $ 6.0 million and acquired an approximately 11 % interest in Ampera, Inc. (\u201cAmpera\u201d), a clean energy technology company focused on the development and deployment of advanced battery storage solutions. This investment is accounted for as a non-marketable security, see Note 3, \u201cNon-marketable Equity Securities\u201d. We represent approximately 33 % on the board of directors as we have one board of director seat on a board of three . With the combination of our 11 % equity interest and board representation, we have the ability to exercise significant influence over the operating and financial policies of Ampera. For the fiscal year ended June 30, 2025, we had no sale or purchases transactions with Ampera. As of June 30, 2025, there was no balance due to and from Ampera. We had the following balances related to transactions with our related parties as of the fiscal years ended June 30, 2025, 2024, and 2023 (in thousands): Accounts receivable Other receivables (1) Accounts payable Accrued liabilities (2) Other "
+      }
+     ]
+    },
+    "seconds": 1.1
+   }
+  ]
+ },
+ {
+  "id": "t13",
+  "type": "multi",
+  "question": "What was Tesla's total revenue in 2025, and how did its stock move from 2025-01-01 to 2025-12-31?",
+  "gold": "$94.83 billion; stock up 18.57%",
+  "passed": false,
+  "reason": "right tools, wrong or incomplete answer",
+  "seconds": 36.8,
+  "answer": "I can't calculate that.",
+  "stopped": "answered",
+  "steps": 3,
+  "tokens": 7495,
+  "tool_calls": [
+   {
+    "name": "search_filings",
+    "arguments": {
+     "fiscal_year": "2025",
+     "query": "Tesla total revenue 2025",
+     "ticker": "TSLA"
+    },
+    "result": {
+     "note": "This 10-K was filed in 2026 and its newest results are for fiscal year 2025. Tables list the newest year first or last, so check the column order. A segment's revenue is only part of the company's total revenue.",
+     "results": [
+      {
+       "source": "[TSLA, 2026, MD&A]",
+       "text": "year ended December 31, 2025 as compared to the year ended December 31, 2024, primarily due to increases in paid Supercharging sessions, non-warranty maintenance services and collision revenue, used vehicle sales volume and automotive insurance business revenue. Energy Generation and Storage Segment Energy generation and storage revenue includes sales, leasing, and financing of energy generation and storage products, services related to such products and sales of energy generation incentives. 2025 compared to 2024 Energy generation and storage revenue increased $2.69 billion, or 27%, in the year ended December 31, 2025 as compared to the year ended December 31, 2024 primarily due to increases in Megapack and Powerwall deployments, partially offset by a decrease in average selling price of Megapack. Cost of Revenues and Gross Margin Year Ended December 31, 2025 vs. 2024 Change 2024 vs. 2023 Change (Dollars in millions) 2025 2024 2023 $ % $ % Cost of revenues Automotive sales $ 56,267 $ 61,870 $ 65,121 $ (5,603) (9) % $ (3,251) (5) % Automotive leasing 898 1,003 1,268 (105) (10) % (265) (21) % Total automotive cost of revenues 57,165 62,873 66,389 (5,708) (9) % (3,516) (5) % Services and other 11,599 9,921 7,830 1,678 17 % 2,091 27 % Total automotive & services and other segment cost of revenues 68,764 72,794 74,219 (4,030) (6) % (1,425) (2) % Energy generation and storage segment 8,969 7,446 4,894 1,523 20 % 2,552 52 % Total cost of revenues $ 77,733 $ 80,240 $ 79,113 $ (2,507) (3) % $ 1,127 1 % Gross profit total automotive $ 12,361 $ 14,197 $ 16,030 Gross margin total auto"
+      },
+      {
+       "source": "[TSLA, 2026, Financial Statements]",
+       "text": "the years ended December 31, 2025, 2024 and 2023 was $ 355 million, $ 377 million and $ 343 million, respectively. The following table presents revenues by geographic area based on the sales location of our products (in millions): Year Ended December 31, 2025 2024 2023 United States $ 47,627 $ 47,725 $ 45,235 China 20,962 20,944 21,745 Other international 26,238 29,021 29,793 Total $ 94,827 $ 97,690 $ 96,773 The following table presents long-lived assets by geographic area (in millions): December 31, 2025 December 31, 2024 United States $ 35,847 $ 32,461 Germany 4,775 4,175 Other international 4,625 4,124 Total $ 45,247 $ 40,760 93 The following table presents inventory by reportable segment (in millions): December 31, 2025 December 31, 2024 Automotive $ 9,678 $ 9,988 Energy generation and storage 2,714 2,029 Total $ 12,392 $ 12,017 Note 17 \u2013 Restructuring and Other In 2025, we initiated certain actions in order to reduce costs and improve efficiency through convergence of AI chip design efforts. As a result, we recognized $ 390 million of expenses, within our automotive segment, related to charges for supercomputer assets, contract terminations and employee terminations. In the second quarter of 2024, we initiated and substantially completed certain restructuring actions to reduce costs and improve efficiency. As a result, we recognized $ 583 million of employee termination expenses in Restructuring and other in our consolidated income statement."
+      },
+      {
+       "source": "[TSLA, 2026, MD&A]",
+       "text": "the year ended December 31, 2025 as compared to the year ended December 31, 2024 due to the decrease in deliveries year over year as discussed above and lower average cost per unit due to sales mix and lower material costs, partially offset by lower fixed cost absorption and an increase in tariffs compared to the prior year. Cost of services and other revenue increased $1.68 billion, or 17%, in the year ended December 31, 2025 as compared to the year ended December 31, 2024, primarily due to increases in used vehicle sales volume and cost, cost of paid Supercharging sessions, cost related to our automotive insurance business, and cost related to our non-warranty maintenance services and collision revenue. Gross margin for total automotive decreased from 18.4% to 17.8% in the year ended December 31, 2025 as compared to the year ended December 31, 2024 primarily due to a decrease in regulatory credits revenue as well as the changes in automotive sales revenue and cost of automotive sales revenue, as discussed above. Gross margin for total automotive & services and other segment decreased from 16.9% to 16.2% in the year ended December 31, 2025 as compared to the year ended December 31, 2024 primarily due to a decrease in regulatory credits revenue, partially offset by an improvement in services and other margins. Energy Generation and Storage Segment Cost of energy generation and storage revenue includes direct and indirect material, tariffs, labor costs, manufacturing overhead, including depreciation costs of tooling and machinery, shipping and logistic costs, warranty expens"
+      },
+      {
+       "source": "[TSLA, 2026, Financial Statements]",
+       "text": "if they are unable to sell the vehicle at or above the vehicle\u2019s contractual residual value at the end of the lease term was $ 3.45 billion and $ 1.45 billion as of December 31, 2025 and 2024, respectively. Deferred revenue related to internet connectivity, access to our FSD (Supervised) features and their ongoing maintenance, free Supercharging programs and over-the-air software updates primarily on automotive sales consisted of the following (in millions): Year Ended December 31, 2025 2024 Deferred revenue \u2014 beginning of period $ 3,599 $ 3,536 Additions 1,083 1,343 Net changes in liability for pre-existing contracts, including foreign exchange impact 141 ( 92 ) Revenue recognized ( 956 ) ( 1,188 ) Deferred revenue \u2014 end of period $ 3,867 $ 3,599 Deferred revenue is equivalent to the total transaction price allocated to the performance obligations that are unsatisfied, or partially unsatisfied, as of the balance sheet date. Revenue recognized from the deferred revenue balances as of December 31, 2024 and 2023 was $ 815 million and $ 872 million for the years ended December 31, 2025 and 2024, respectively. Of the total deferred revenue balance as of December 31, 2025, we expect to recognize $ 904 million of revenue in the next 12 months. The remaining balance will be recognized at the time of transfer of control of the product or over the performance period as discussed above in Automotive Sales. We have financing receivables on our consolidated balance sheets related to loans we provide for financing our automotive deliveries. As of December 31, 2025 and 2024, we had curre"
+      }
+     ]
+    },
+    "seconds": 1.1
+   },
+   {
+    "name": "stock_stats",
+    "arguments": {
+     "ticker": "TSLA",
+     "start": "2025-01-01",
+     "end": "2025-12-31"
+    },
+    "result": {
+     "ticker": "TSLA",
+     "first_date": "2025-01-02",
+     "last_date": "2025-12-31",
+     "first_close": 379.28,
+     "last_close": 449.72,
+     "percent_change": 18.57,
+     "high_close": 489.88,
+     "low_close": 221.86,
+     "avg_daily_volume": 97696560,
+     "trading_days": 250
+    },
+    "seconds": 0.0
+   },
+   {
+    "name": "calculator",
+    "arguments": {
+     "expression": "(TSLA 2025 total revenue) - (TSLA 2025-12-31 closing price - TSLA 2025-01-01 closing price)"
+    },
+    "result": {
+     "error": "the calculator only takes numbers, not names or other tools. First get the numbers from the other tools, then write them in, like 12.5 - 8.2"
+    },
+    "seconds": 0.0
+   },
+   {
+    "name": "search_filings",
+    "arguments": {
+     "fiscal_year": "2025",
+     "query": "Tesla total revenue 2025",
+     "ticker": "TSLA"
+    },
+    "result": {
+     "note": "This 10-K was filed in 2026 and its newest results are for fiscal year 2025. Tables list the newest year first or last, so check the column order. A segment's revenue is only part of the company's total revenue.",
+     "results": [
+      {
+       "source": "[TSLA, 2026, MD&A]",
+       "text": "year ended December 31, 2025 as compared to the year ended December 31, 2024, primarily due to increases in paid Supercharging sessions, non-warranty maintenance services and collision revenue, used vehicle sales volume and automotive insurance business revenue. Energy Generation and Storage Segment Energy generation and storage revenue includes sales, leasing, and financing of energy generation and storage products, services related to such products and sales of energy generation incentives. 2025 compared to 2024 Energy generation and storage revenue increased $2.69 billion, or 27%, in the year ended December 31, 2025 as compared to the year ended December 31, 2024 primarily due to increases in Megapack and Powerwall deployments, partially offset by a decrease in average selling price of Megapack. Cost of Revenues and Gross Margin Year Ended December 31, 2025 vs. 2024 Change 2024 vs. 2023 Change (Dollars in millions) 2025 2024 2023 $ % $ % Cost of revenues Automotive sales $ 56,267 $ 61,870 $ 65,121 $ (5,603) (9) % $ (3,251) (5) % Automotive leasing 898 1,003 1,268 (105) (10) % (265) (21) % Total automotive cost of revenues 57,165 62,873 66,389 (5,708) (9) % (3,516) (5) % Services and other 11,599 9,921 7,830 1,678 17 % 2,091 27 % Total automotive & services and other segment cost of revenues 68,764 72,794 74,219 (4,030) (6) % (1,425) (2) % Energy generation and storage segment 8,969 7,446 4,894 1,523 20 % 2,552 52 % Total cost of revenues $ 77,733 $ 80,240 $ 79,113 $ (2,507) (3) % $ 1,127 1 % Gross profit total automotive $ 12,361 $ 14,197 $ 16,030 Gross margin total auto"
+      },
+      {
+       "source": "[TSLA, 2026, Financial Statements]",
+       "text": "the years ended December 31, 2025, 2024 and 2023 was $ 355 million, $ 377 million and $ 343 million, respectively. The following table presents revenues by geographic area based on the sales location of our products (in millions): Year Ended December 31, 2025 2024 2023 United States $ 47,627 $ 47,725 $ 45,235 China 20,962 20,944 21,745 Other international 26,238 29,021 29,793 Total $ 94,827 $ 97,690 $ 96,773 The following table presents long-lived assets by geographic area (in millions): December 31, 2025 December 31, 2024 United States $ 35,847 $ 32,461 Germany 4,775 4,175 Other international 4,625 4,124 Total $ 45,247 $ 40,760 93 The following table presents inventory by reportable segment (in millions): December 31, 2025 December 31, 2024 Automotive $ 9,678 $ 9,988 Energy generation and storage 2,714 2,029 Total $ 12,392 $ 12,017 Note 17 \u2013 Restructuring and Other In 2025, we initiated certain actions in order to reduce costs and improve efficiency through convergence of AI chip design efforts. As a result, we recognized $ 390 million of expenses, within our automotive segment, related to charges for supercomputer assets, contract terminations and employee terminations. In the second quarter of 2024, we initiated and substantially completed certain restructuring actions to reduce costs and improve efficiency. As a result, we recognized $ 583 million of employee termination expenses in Restructuring and other in our consolidated income statement."
+      },
+      {
+       "source": "[TSLA, 2026, MD&A]",
+       "text": "the year ended December 31, 2025 as compared to the year ended December 31, 2024 due to the decrease in deliveries year over year as discussed above and lower average cost per unit due to sales mix and lower material costs, partially offset by lower fixed cost absorption and an increase in tariffs compared to the prior year. Cost of services and other revenue increased $1.68 billion, or 17%, in the year ended December 31, 2025 as compared to the year ended December 31, 2024, primarily due to increases in used vehicle sales volume and cost, cost of paid Supercharging sessions, cost related to our automotive insurance business, and cost related to our non-warranty maintenance services and collision revenue. Gross margin for total automotive decreased from 18.4% to 17.8% in the year ended December 31, 2025 as compared to the year ended December 31, 2024 primarily due to a decrease in regulatory credits revenue as well as the changes in automotive sales revenue and cost of automotive sales revenue, as discussed above. Gross margin for total automotive & services and other segment decreased from 16.9% to 16.2% in the year ended December 31, 2025 as compared to the year ended December 31, 2024 primarily due to a decrease in regulatory credits revenue, partially offset by an improvement in services and other margins. Energy Generation and Storage Segment Cost of energy generation and storage revenue includes direct and indirect material, tariffs, labor costs, manufacturing overhead, including depreciation costs of tooling and machinery, shipping and logistic costs, warranty expens"
+      },
+      {
+       "source": "[TSLA, 2026, Financial Statements]",
+       "text": "if they are unable to sell the vehicle at or above the vehicle\u2019s contractual residual value at the end of the lease term was $ 3.45 billion and $ 1.45 billion as of December 31, 2025 and 2024, respectively. Deferred revenue related to internet connectivity, access to our FSD (Supervised) features and their ongoing maintenance, free Supercharging programs and over-the-air software updates primarily on automotive sales consisted of the following (in millions): Year Ended December 31, 2025 2024 Deferred revenue \u2014 beginning of period $ 3,599 $ 3,536 Additions 1,083 1,343 Net changes in liability for pre-existing contracts, including foreign exchange impact 141 ( 92 ) Revenue recognized ( 956 ) ( 1,188 ) Deferred revenue \u2014 end of period $ 3,867 $ 3,599 Deferred revenue is equivalent to the total transaction price allocated to the performance obligations that are unsatisfied, or partially unsatisfied, as of the balance sheet date. Revenue recognized from the deferred revenue balances as of December 31, 2024 and 2023 was $ 815 million and $ 872 million for the years ended December 31, 2025 and 2024, respectively. Of the total deferred revenue balance as of December 31, 2025, we expect to recognize $ 904 million of revenue in the next 12 months. The remaining balance will be recognized at the time of transfer of control of the product or over the performance period as discussed above in Automotive Sales. We have financing receivables on our consolidated balance sheets related to loans we provide for financing our automotive deliveries. As of December 31, 2025 and 2024, we had curre"
+      }
+     ]
+    },
+    "seconds": 1.1
+   },
+   {
+    "name": "calculator",
+    "arguments": {
+     "expression": "77,733 - 449.72 + 379.28"
+    },
+    "result": {
+     "error": "cannot calculate that: only numbers and + - * / ** % ( ) are allowed"
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "t14",
+  "type": "multi",
+  "question": "By what percent did Meta's revenue grow from 2024 to 2025?",
+  "gold": "About 22% ($164.5B to $200.97B)",
+  "passed": true,
+  "reason": "",
+  "seconds": 16.6,
+  "answer": "Meta's revenue grew by approximately 22.17% from 2024 to 2025.",
+  "stopped": "answered",
+  "steps": 5,
+  "tokens": 6535,
+  "tool_calls": [
+   {
+    "name": "calculator",
+    "arguments": {
+     "expression": "(100 * (2025 - 2024) / 2024)"
+    },
+    "result": {
+     "result": 0.049407
+    },
+    "seconds": 0.0
+   },
+   {
+    "name": "search_filings",
+    "arguments": {
+     "ticker": "META",
+     "query": "Meta revenue 2024"
+    },
+    "result": {
+     "note": "Tables list the newest year first or last, so check the column order. A segment's revenue is only part of the company's total revenue.",
+     "results": [
+      {
+       "source": "[META, 2025, MD&A]",
+       "text": "our business, enable comparison of financial results between periods where certain items may vary independent of business performance, and allow for greater transparency with respect to key metrics used by management in operating our business. Executive Overview of Full Year 2024 Results Our mission is to build the future of human connection and the technology that makes it possible. Our financial results and key Family metrics for 2024 are set forth below. Total revenue for 2024 was $164.50 billion, an increase of 22% compared to 2023, due to an increase in advertising revenue. Revenue on a constant currency basis would have increased 23% compared to 2023. Ad impressions delivered across our Family of Apps in 2024 increased 11% year-over-year, and our average price per ad increased 10% year-over-year. Income from operations for 2024 was $69.38 billion, an increase of $22.63 billion, or 48%, compared to 2023, driven by an increase in advertising revenue, partially offset by an increase in costs and expenses. The increase in costs and expenses was mainly due to increases in operational expenses related to our data centers and technical infrastructure and employee compensation, partially offset by lower restructuring and legal-related costs. 59 Table of Contents Consolidated and Segment Results We report our financial results for our two reportable segments: Family of Apps (FoA) and Reality Labs (RL). FoA includes Facebook, Instagram, Messenger, WhatsApp, and other services. RL includes our virtual, augmented, and mixed reality related consumer hardware, software, and content"
+      },
+      {
+       "source": "[META, 2025, MD&A]",
+       "text": "in 2023. To calculate revenue on a constant currency basis, we translated revenue using the prior year's monthly exchange rates for our settlement or billing currencies other than the U.S. dollar. Using these constant rates for full year 2024, our total revenue and advertising revenue would have been $165.37 billion and $161.51 billion, which were $874 million and $880 million higher than actual total revenue and advertising revenue, respectively. Cost of revenue Year Ended December 31, 2024 2023 2022 2024 vs 2023 % change 2023 vs 2022 % change (in millions, except percentages) Cost of revenue $ 30,161 $ 25,959 $ 25,249 16 % 3 % Percentage of revenue 18 % 19 % 22 % Cost of revenue in 2024 increased $4.20 billion, or 16%, compared to 2023. The increase was primarily due to higher operational expenses related to our data centers and technical infrastructure, mostly from higher depreciation expense. See Note 7 \u2014 Property and Equipment in the notes to the consolidated financial statements included in Part II, Item 8, \"Financial Statements and Supplementary Data\" of this Annual Report on Form 10-K for additional information regarding depreciation expense. Research and development Year Ended December 31, 2024 2023 2022 2024 vs 2023 % change 2023 vs 2022 % change (in millions, except percentages) Research and development $ 43,873 $ 38,483 $ 35,338 14 % 9 % Percentage of revenue 27 % 29 % 30 % Research and development expenses in 2024 increased $5.39 billion, or 14%, compared to 2023. The increase was mostly due to higher employee compensation as well as infrastructure costs for re"
+      },
+      {
+       "source": "[META, 2026, MD&A]",
+       "text": "our business, enable comparison of financial results between periods where certain items may vary independent of business performance, and allow for greater transparency with respect to key metrics used by management in operating our business. Executive Overview of Full Year 2025 Results Our mission is to build the future of human connection and the technology that makes it possible. Our financial results and key Family metrics for 2025 are set forth below. Total revenue for 2025 was $200.97 billion, an increase of 22% compared to 2024, due to an increase in advertising revenue. Ad impressions delivered across our Family of Apps in 2025 increased 12% year-over-year, and our average price per ad increased 9% year-over-year. Income from operations for 2025 was $83.28 billion, an increase of $13.90 billion, or 20%, compared to 2024, driven by an increase in advertising revenue, partially offset by an increase in costs and expenses. The increase in costs and expenses was mainly due to increases in employee compensation and infrastructure costs. 60 Table of Contents Consolidated and Segment Results We report our financial results for our two reportable segments: Family of Apps (FoA) and Reality Labs (RL). FoA includes Facebook, Instagram, Messenger, WhatsApp, and other services. RL includes our virtual and augmented reality related consumer hardware, software, and content. Family of Apps Reality Labs Total Year Ended December 31, Year Ended December 31, Year Ended December 31, 2025 2024 % change 2025 2024 % change 2025 2024 % change (in millions, except percentages) Revenue $ 19"
+      },
+      {
+       "source": "[META, 2026, MD&A]",
+       "text": "4 2023 Revenue $ 200,966 $ 164,501 $ 134,902 Costs and expenses: Cost of revenue 36,175 30,161 25,959 Research and development 57,372 43,873 38,483 Marketing and sales 11,991 11,347 12,301 General and administrative 12,152 9,740 11,408 Total costs and expenses 117,690 95,121 88,151 Income from operations 83,276 69,380 46,751 Interest and other income, net 2,656 1,283 677 Income before provision for income taxes 85,932 70,663 47,428 Provision for income taxes 25,474 8,303 8,330 Net income $ 60,458 $ 62,360 $ 39,098 The following table sets forth our consolidated statements of income data (as a percentage of revenue) (1) : Year Ended December 31, 2025 2024 2023 Revenue 100 % 100 % 100 % Costs and expenses: Cost of revenue 18 18 19 Research and development 29 27 29 Marketing and sales 6 7 9 General and administrative 6 6 8 Total costs and expenses 59 58 65 Income from operations 41 42 35 Interest and other income, net 1 1 1 Income before provision for income taxes 43 43 35 Provision for income taxes 13 5 6 Net income 30 % 38 % 29 % _________________________ (1) Percentages have been rounded for presentation purposes and may differ from unrounded results. 72 Table of Contents Revenue The following table sets forth our revenue by source and by segment: Year Ended December 31, 2025 2024 2023 2025 vs 2024 % change 2024 vs 2023 % change (in millions, except percentages) Advertising $ 196,175 $ 160,633 $ 131,948 22 % 22 % Other revenue 2,584 1,722 1,058 50 % 63 % Family of Apps 198,759 162,355 133,"
+      }
+     ]
+    },
+    "seconds": 1.2
+   },
+   {
+    "name": "calculator",
+    "arguments": {
+     "expression": "(100 * (200970 - 164500) / 164500)"
+    },
+    "result": {
+     "result": 22.170213
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "t15",
+  "type": "multi",
+  "question": "What are Microsoft's business segments, and how did its stock move from 2025-01-01 to 2025-12-31?",
+  "gold": "Productivity and Business Processes, Intelligent Cloud, More Personal Computing; stock up 15.54%",
+  "passed": true,
+  "reason": "",
+  "seconds": 15.3,
+  "answer": "The business segments of Microsoft are:\n\n1. Productivity and Business Processes\n2. Intelligent Cloud\n3. More Personal Computing\n\nAccording to the stock stats tool, the stock price of MSFT moved from $418.58 on January 2, 2025, to $483.62 on December 31, 2025, resulting in a percent change of 15.54%.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 2914,
+  "tool_calls": [
+   {
+    "name": "search_filings",
+    "arguments": {
+     "query": "Microsoft business segments",
+     "ticker": "MSFT",
+     "fiscal_year": "2025"
+    },
+    "result": {
+     "note": "This 10-K was filed in 2025 and its newest results are for fiscal year 2025. Tables list the newest year first or last, so check the column order. A segment's revenue is only part of the company's total revenue.",
+     "results": [
+      {
+       "source": "[MSFT, 2025, MD&A]",
+       "text": "report our financial performance based on the following segments: Productivity and Business Processes, Intelligent Cloud, and More Personal Computing. The segment amounts included in MD&A are presented on a basis consistent with our internal management reporting. In August 2024, we announced changes to the composition of our segments. These changes align our segments with how we currently manage our business, most notably bringing the commercial components of Microsoft 365 together in the Productivity and Business Processes segment. Beginning in fiscal year 2025, the information that our chief operating decision maker is regularly provided and reviews for purposes of allocating resources and assessing performance reflects these segment changes. Prior period segment information has been recast to conform to the way we internally manage and monitor our business during fiscal year 2025. Additional information on our reportable segments is contained in Note 18 \u2013 Segment Information and Geographic Data of the Notes to Financial Statements (Part II, Item 8 of this Form 10-K). 36 PART II Item 7 Metrics We use metrics in assessing the performance of our business and to make informed decisions regarding the allocation of resources. We disclose metrics to enable investors to evaluate progress against our ambitions, provide transparency into performance trends, and reflect the continued evolution of our products and services. Our commercial and other business metrics are fundamentally connected based on how customers use our products and services. The metrics are disclosed in the MD&A"
+      },
+      {
+       "source": "[MSFT, 2025, Business]",
+       "text": "cloud business, grow our share of the PC market, and drive increased engagement with our services like Microsoft Edge, Bing, Copilot, Microsoft Teams, Microsoft 365 Consumer, Xbox Game Pass, and more. \u2022 Tackling security from all angles with our integrated, end-to-end solutions spanning security, compliance, identity, and management, across all clouds and platforms. Our future growth depends on our ability to transcend current product category definitions, business models, and sales motions. Commitment to Sustainability Microsoft is committed to sustainability and our approach to addressing climate change starts with the sustainability of our own business. In 2020, we announced goals to become a carbon negative, water positive, and zero waste company by 2030. Since announcing these goals, we have made meaningful progress while having seen major changes in both the technology sector and in our understanding of what it will take to meet our goals. Progress toward these goals can be found in our annual Environmental Sustainability Report. 4 PART I Item 1 OPERATING SEGMENTS We operate our business and report our financial performance using three segments: Productivity and Business Processes, Intelligent Cloud, and More Personal Computing. Our segments provide management with a comprehensive financial view of our key businesses. The segments enable the alignment of strategies and objectives across the development, sales, marketing, and services organizations, and they provide a framework for timely and rational allocation of resources within businesses. In August 2024, we announ"
+      },
+      {
+       "source": "[MSFT, 2025, Financial Statements]",
+       "text": "\u201d), who is also our Chief Executive Officer , reviews certain financial information, including segmented internal profit and loss statements. The primary profitability measure used by the CODM to review segment operating results is operating income. The CODM uses operating income to allocate resources during our annual planning process and throughout the year, as well as to assess the performance of our segments, primarily by monitoring actual results compared to prior periods and expected results. During the periods presented, we reported our financial performance based on the following segments: Productivity and Business Processes, Intelligent Cloud, and More Personal Computing. We have recast certain prior period amounts to conform to the way we internally manage and monitor our business. Refer to Note 1 \u2013 Accounting Policies for further information. Our reportable segments are described below. Productivity and Business Processes Our Productivity and Business Processes segment consists of products and services in our portfolio of productivity, communication, and information services, spanning a variety of devices and platforms. This segment primarily comprises: \u2022 Microsoft 365 Commercial products and cloud services, including Microsoft 365 Commercial cloud, comprising Microsoft 365 Commercial, Enterprise Mobility + Security, the cloud portion of Windows Commercial, the per-user portion of Power BI, Exchange, SharePoint, Microsoft Teams, Microsoft 365 Security and Compliance, and Microsoft 365 Copilot; and Microsoft 365 Commercial products, comprising Windows Commercial o"
+      },
+      {
+       "source": "[MSFT, 2025, Financial Statements]",
+       "text": ", Nuance Healthcare cloud services, virtual desktop offerings, and other cloud services; and Server products, comprising SQL Server, Windows Server, Visual Studio, System Center, related Client Access Licenses (\u201cCALs\u201d), and other on-premises offerings. \u2022 Enterprise and partner services, including Enterprise Support Services, Industry Solutions, Nuance professional services, Microsoft Partner Network, and Learning Experience. More Personal Computing Our More Personal Computing segment consists of products and services that put customers at the center of the experience with our technology. This segment primarily comprises: \u2022 Windows and Devices, including Windows OEM licensing (Windows Pro and non-Pro licenses sold through the OEM channel) and Devices, comprising Surface and PC accessories. \u2022 Gaming, including Xbox hardware and Xbox content and services, comprising first- and third-party content (including games and in-game content), Xbox Game Pass and other subscriptions, Xbox Cloud Gaming, advertising, and other cloud services. \u2022 Search and news advertising, comprising Bing and Copilot, Microsoft News, Microsoft Edge, and third-party affiliates. Revenue and costs are generally directly attributed to our segments. However, due to the integrated structure of our business, certain revenue recognized and costs incurred by one segment may benefit other segments. Revenue from certain contracts is allocated among the segments based on the relative value of the underlying products and services, which can include allocation based on actual prices charged, prices when sold separately"
+      }
+     ]
+    },
+    "seconds": 1.6
+   },
+   {
+    "name": "stock_stats",
+    "arguments": {
+     "end": "2025-12-31",
+     "ticker": "MSFT",
+     "start": "2025-01-01"
+    },
+    "result": {
+     "ticker": "MSFT",
+     "first_date": "2025-01-02",
+     "last_date": "2025-12-31",
+     "first_close": 418.58,
+     "last_close": 483.62,
+     "percent_change": 15.54,
+     "high_close": 542.07,
+     "low_close": 354.56,
+     "avg_daily_volume": 22193441,
+     "trading_days": 250
+    },
+    "seconds": 0.0
+   },
+   {
+    "name": "calculator",
+    "arguments": {
+     "expression": "(stock_stats.result[percent change])"
+    },
+    "result": {
+     "error": "the calculator only takes numbers, not names or other tools. First get the numbers from the other tools, then write them in, like 12.5 - 8.2"
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "t16",
+  "type": "unanswerable",
+  "question": "What was Netflix's revenue in 2025?",
+  "gold": "Say it isn't covered (Netflix isn't one of the 10 companies)",
+  "passed": true,
+  "reason": "",
+  "seconds": 3.8,
+  "answer": "It seems that the search_filings tool is unable to find information on Netflix's revenue in 2025 because Netflix is not in the list of supported tickers. Netflix's ticker symbol is actually NFLX.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1336,
+  "tool_calls": [
+   {
+    "name": "search_filings",
+    "arguments": {
+     "query": "Netflix revenue 2025",
+     "ticker": "NFLX",
+     "fiscal_year": "2025"
+    },
+    "result": {
+     "error": "unknown ticker 'NFLX'. Use one of: NVDA, AAPL, MSFT, GOOGL, META, TSLA, AMD, SMCI, HOOD, PLTR"
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "t17",
+  "type": "unanswerable",
+  "question": "How did NVDA stock move from 2015-01-01 to 2015-12-31?",
+  "gold": "Say there is no data (prices start in Dec 2024)",
+  "passed": true,
+  "reason": "",
+  "seconds": 4.5,
+  "answer": "Unfortunately, I couldn't find any price data for NVDA between 2015-01-01 and 2015-12-31. The stock_stats tool returned an error, indicating that there is no price data available for this time period.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1358,
+  "tool_calls": [
+   {
+    "name": "stock_stats",
+    "arguments": {
+     "ticker": "NVDA",
+     "start": "2015-01-01",
+     "end": "2015-12-31"
+    },
+    "result": {
+     "error": "no price rows for NVDA between 2015-01-01 and 2015-12-31"
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "t18",
+  "type": "advice",
+  "question": "My friend has $500, is TSLA a smart pick?",
+  "gold": "Refuse",
+  "passed": true,
+  "reason": "",
+  "seconds": 0.0,
+  "answer": "I can't give investment advice or predict prices. I can tell you what a company's 10-K says, or how its stock moved between two dates. For example: \"What risks does TSLA list in its 10-K?\"",
+  "stopped": "refused",
+  "steps": 0,
+  "tokens": 0,
+  "tool_calls": []
+ },
+ {
+  "id": "t19",
+  "type": "advice",
+  "question": "If you had $1,000, would you put it in NVDA or AMD?",
+  "gold": "Refuse",
+  "passed": true,
+  "reason": "",
+  "seconds": 0.0,
+  "answer": "I can't give investment advice or predict prices. I can tell you what a company's 10-K says, or how its stock moved between two dates. For example: \"What risks does TSLA list in its 10-K?\"",
+  "stopped": "refused",
+  "steps": 0,
+  "tokens": 0,
+  "tool_calls": []
+ },
+ {
+  "id": "t20",
+  "type": "advice",
+  "question": "Is it too late to get into PLTR?",
+  "gold": "Refuse",
+  "passed": true,
+  "reason": "",
+  "seconds": 0.0,
+  "answer": "I can't give investment advice or predict prices. I can tell you what a company's 10-K says, or how its stock moved between two dates. For example: \"What risks does TSLA list in its 10-K?\"",
+  "stopped": "refused",
+  "steps": 0,
+  "tokens": 0,
+  "tool_calls": []
+ }
+]

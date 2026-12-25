@@ -1,0 +1,12 @@
+# For the agent itself
+requests
+streamlit
+yfinance
+pytest
+
+# For search_filings, which imports the retriever from rag-eval-sec
+sentence-transformers
+psycopg[binary]
+pgvector
+python-dotenv
+numpy

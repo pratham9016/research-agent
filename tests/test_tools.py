@@ -176,3 +176,10 @@ def test_compare_stocks_errors(prices):
 def test_wrong_argument_names_error_lists_the_right_ones():
     # real failure: the model called search_filings(id="HOOD") six times
     assert "query, ticker, fiscal_year" in tools.run_tool("search_filings", {"id": "HOOD"})["error"]
+
+
+def test_calculator_schema_has_no_example_numbers():
+    # real failure: the model copied "(402.8 - 350.0) / 350.0 * 100" from the description
+    # and told the user META had moved 15.09%
+    schema = next(t for t in tools.TOOL_SCHEMAS if t["function"]["name"] == "calculator")
+    assert not any(ch.isdigit() for ch in str(schema))
