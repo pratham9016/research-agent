@@ -121,12 +121,19 @@ def test_search_returns_source_label_and_trims_text(fake_rag):
     assert fake_rag == [("what does it sell", "NVDA", 2026, 3)]
 
 
+def test_search_accepts_numbers_sent_as_text(fake_rag):
+    # real failure: llama3.1:8b sent year='2026' and k='8'
+    out = tools.search_filings("business segments", "NVDA", year="2026", k="8")
+    assert "results" in out
+    assert fake_rag == [("business segments", "NVDA", 2026, 4)]  # 8 is cut down to MAX_PASSAGES
+
+
 @pytest.mark.parametrize(
     "kwargs",
     [
         {"query": "", "ticker": "NVDA"},
         {"query": "x", "ticker": "ZZZZ"},
-        {"query": "x", "ticker": "NVDA", "year": "2026"},
+        {"query": "x", "ticker": "NVDA", "year": "soon"},
         {"query": "x", "ticker": "NVDA", "k": 0},
         {"query": "x", "ticker": "NVDA", "k": 99},
     ],

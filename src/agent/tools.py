@@ -27,11 +27,32 @@ def _clean_ticker(ticker):
     return t if t in config.TICKERS else None
 
 
+def _to_int(value):
+    """Small models often send numbers as text ("2026"). Turn those into real numbers.
+    Anything that isn't a whole number is returned unchanged, so the checks still catch it."""
+    if isinstance(value, str) and value.strip().isdecimal():
+        return int(value)
+    return value
+
+
 def _bad_ticker(ticker):
     return {"error": f"unknown ticker {ticker!r}. Use one of: {', '.join(config.TICKERS)}"}
 
 
 # ----------------------------------------------------- tool 1: search_filings
+def _use_cpu_for_search_models():
+    """Load the two small search models on the CPU. By default they use the GPU, which
+    the Ollama model already fills, and the search then crashes with OutOfMemoryError."""
+    import rerank
+    import retrieve
+    from sentence_transformers import CrossEncoder, SentenceTransformer
+
+    if retrieve._model is None:
+        retrieve._model = SentenceTransformer(retrieve.MODEL, device="cpu")
+    if rerank._ce is None:
+        rerank._ce = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2", device="cpu")
+
+
 def _real_retrieve(query, ticker, year, k):
     """Call the Project 5 retriever (company name stripped + reranker)."""
     if str(RAG_SRC) not in sys.path:
@@ -40,6 +61,7 @@ def _real_retrieve(query, ticker, year, k):
     from dotenv import load_dotenv
 
     load_dotenv(RAG_SRC.parents[1] / ".env")
+    _use_cpu_for_search_models()
     from pipeline import retrieve_final  # lives in rag-eval-sec/src/rag
 
     return retrieve_final(query, ticker, year, k)
@@ -55,11 +77,13 @@ def search_filings(query, ticker, year=None, k=4):
     t = _clean_ticker(ticker)
     if t is None:
         return _bad_ticker(ticker)
+    year, k = _to_int(year), _to_int(k)
     if year is not None and (not isinstance(year, int) or not 2000 <= year <= 2100):
         return {"error": "year must be a whole number like 2026, or left out"}
     if not isinstance(k, int) or not 1 <= k <= 8:
         return {"error": "k must be a whole number from 1 to 8"}
 
+    k = min(k, config.MAX_PASSAGES)
     hits = _retrieve(query.strip(), t, year, k)
     if not hits:
         return {"results": [], "note": "no passages found; try another year or different words"}
@@ -171,7 +195,7 @@ TOOL_SCHEMAS = [
                     "query": {"type": "string", "description": "What to look for, in plain words"},
                     "ticker": {"type": "string", "description": "One of: " + ", ".join(TICKERS)},
                     "year": {"type": "integer", "description": "Filing year, e.g. 2026. Leave out to search all."},
-                    "k": {"type": "integer", "description": "How many passages to return (1 to 8). Default 4."},
+                    "k": {"type": "integer", "description": "How many passages to return (1 to 4). Default 4."},
                 },
                 "required": ["query", "ticker"],
             },
