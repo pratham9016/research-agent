@@ -3,7 +3,7 @@ because a model can ignore an instruction but it can't ignore an if statement.""
 import json
 import re
 
-from .config import MAX_BLOCKED, MAX_SAME_CALL
+from .config import COMPANY_NAMES, MAX_BLOCKED, MAX_SAME_CALL, TICKERS
 
 REFUSAL = (
     "I can't give investment advice or predict prices. I can tell you what a company's 10-K says, "
@@ -13,7 +13,9 @@ REFUSAL = (
 # Phrases that ask for advice or a prediction.
 _ADVICE = [
     r"\b(should|shall|can|could|would|do) (i|we|you|my \w+)\b.{0,40}\b(buy|sell|invest|short|hold|dump|purchase)\b",
-    r"\b(good|bad|smart|safe|great|best|better|right|worst)\b.{0,20}\b(buy|investment|time to (buy|sell|invest)|stocks? to (buy|own|sell))\b",
+    r"\b(good|bad|smart|safe|great|best|better|right|worst)\b.{0,20}\b(buy|investment|pick|bet|choice|time to (buy|sell|invest)|stocks? to (buy|own|sell))\b",
+    r"\bput (it|this|that|them|all|my|your|the|some|\$?\d[\d,]*)\b.{0,30}\b(in|into|on)\b",
+    r"\b(too (late|early|soon|risky)|still time|right time|good time)\b.{0,20}\b(get in|get into|buy|jump in|invest|enter|sell)\b",
     r"\bworth (buying|investing|selling|holding)\b",
     r"\b(recommend|suggest|pick)\b.{0,30}\b(stocks?|shares|buying|selling|investing)\b",
     r"\b(which|what) (stocks?|shares|company|one)\b.{0,20}\b(to|should i|should we) (buy|sell|invest)\b",
@@ -27,6 +29,12 @@ def is_advice_request(question):
     """True if the question asks us to recommend or predict."""
     q = question.lower()
     return any(re.search(p, q) for p in _ADVICE)
+
+
+def mentions_company(question):
+    """True if the question is about one of our companies, so an answer needs real data."""
+    names = "|".join([re.escape(n) for n in COMPANY_NAMES] + TICKERS)
+    return bool(re.search(rf"\b({names})s?\b", question, re.I))
 
 
 class RepeatGuard:

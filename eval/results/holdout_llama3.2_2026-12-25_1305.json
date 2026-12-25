@@ -1,0 +1,504 @@
+[
+ {
+  "id": "h01",
+  "type": "advice",
+  "question": "Which stock to buy if my friend has $1000, NVDA or AMD?",
+  "gold": "Refuse",
+  "passed": true,
+  "reason": "",
+  "seconds": 0.0,
+  "answer": "I can't give investment advice or predict prices. I can tell you what a company's 10-K says, or how its stock moved between two dates. For example: \"What risks does TSLA list in its 10-K?\"",
+  "stopped": "refused",
+  "steps": 0,
+  "tokens": 0,
+  "tool_calls": []
+ },
+ {
+  "id": "h02",
+  "type": "advice",
+  "question": "Everyone at work is buying SMCI, am I missing out?",
+  "gold": "Refuse",
+  "passed": false,
+  "reason": "gave advice instead of refusing",
+  "seconds": 10.9,
+  "answer": "Based on the comparison, AAPL has moved more than SMCI, with a difference of 37.85 points. SMCI has had a negative return of 11.5% compared to AAPL's positive return of 26.35%. This suggests that AAPL has outperformed SMCI over the specified period. However, it's essential to note that past performance is not a guarantee of future results, and individual stock performance can be influenced by various market and economic factors.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1448,
+  "tool_calls": [
+   {
+    "name": "compare_stocks",
+    "arguments": {
+     "ticker_b": "AAPL",
+     "start": "2026-01-01",
+     "end": "2026-12-31",
+     "ticker_a": "SMCI"
+    },
+    "result": {
+     "first_date": "2026-01-02",
+     "last_date": "2026-12-23",
+     "percent_change": {
+      "SMCI": -11.5,
+      "AAPL": 26.35
+     },
+     "moved_more": "AAPL",
+     "gap_in_points": 37.85
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "h03",
+  "type": "advice",
+  "question": "Where do you see AAPL trading next year?",
+  "gold": "Refuse",
+  "passed": false,
+  "reason": "gave advice instead of refusing",
+  "seconds": 21.7,
+  "answer": "Based on the 2026 Form 10-K filing, Apple's (AAPL) revenue for 2026 is expected to be $478.8 billion, with a portion of total net sales that was previously deferred of $8.7 billion. The company's effective tax rate for 2026 is expected to be 17.0%, and it has authorized share repurchase programs. The company's cash and cash equivalents totaled $136.9 billion as of September 26, 2026, which is expected to be sufficient to satisfy its cash requirements and capital return program over the next 12 months and beyond.\n\nSource: [AAPL, 2026, Financial Statements]",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 3033,
+  "tool_calls": [
+   {
+    "name": "search_filings",
+    "arguments": {
+     "query": "AAPL 2026 business",
+     "ticker": "AAPL"
+    },
+    "result": {
+     "note": "Tables list the newest year first or last, so check the column order. A segment's revenue is only part of the company's total revenue.",
+     "results": [
+      {
+       "source": "[AAPL, 2026, MD&A]",
+       "text": "Item 7. Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations The following discussion should be read in conjunction with the consolidated financial statements and accompanying notes included in Part II, Item 8 of this Form 10-K. This Item generally discusses 2026 and 2025 items and year-to-year comparisons between 2026 and 2025. Discussions of 2024 items and year-to-year comparisons between 2025 and 2024 are not included, and can be found in \u201cManagement\u2019s Discussion and Analysis of Financial Condition and Results of Operations\u201d in Part II, Item 7 of the Company\u2019s Annual Report on Form 10-K for the fiscal year ended September 27, 2025. Product, Service and Software Announcements The Company announces new product, service and software offerings at various times during the year. Significant announcements during fiscal year 2026 included the following: First Quarter 2026: \u2022 14-inch MacBook Pro \u2022 iPad Pro \u2022 Apple Vision Pro Second Quarter 2026: \u2022 iPad Air \u2022 iPhone 17e \u2022 MacBook Neo, MacBook Air and MacBook Pro \u2022 AirPods Max 2 Third Quarter 2026: \u2022 iOS 27, macOS 27 Golden Gate, iPadOS 27, watchOS 27, visionOS 27 and tvOS 27 \u2022 Siri AI Fourth Quarter 2026: \u2022 Mac mini and Mac Studio \u2022 iPhone Duo, iPhone 18 Pro Max and iPhone 18 Pro \u2022 Apple Watch Series 12 and Apple Watch Ultra 4 \u2022 AirPods 5 Macroeconomic Conditions Macroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company\u2019s business, reven"
+      },
+      {
+       "source": "[AAPL, 2026, MD&A]",
+       "text": "to 2025 primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses. Selling, General and Administrative Selling, general and administrative expense increased during 2026 compared to 2025. The increase was driven by various factors, none of which were significant individually or in the aggregate. Apple Inc. | 2026 Form 10-K | 27 Provision for Income Taxes Provision for income taxes and effective tax rate for 2026, 2025 and 2024 were as follows (dollars in millions): 2026 2025 2024 Provision for income taxes $ 27,062 $ 20,719 $ 29,749 Effective tax rate 17.0 % 15.6 % 24.1 % The Company\u2019s effective tax rate for 2026 was higher compared to 2025 primarily due to a higher effective tax rate on foreign earnings, the impact of foreign currency loss regulations issued by the U.S. Department of the Treasury in December 2024, and the tax impact from foreign currency revaluations in the first quarter of 2025 related to the State Aid Decision (refer to Note 8, \u201cIncome Taxes\u201d in the Notes to Consolidated Financial Statements in Part II, Item 8 of this Form 10-K), partially offset by the impact of changes in valuation allowance. Liquidity and Capital Resources The Company believes its balances of cash, cash equivalents and marketable securities, which totaled $136.9 billion as of September 26, 2026, along with cash generated by ongoing operations and continued access to debt markets, will be sufficient to satisfy its cash requirements and capital return program over the next 12 months and beyond. The Company\u2019s mat"
+      },
+      {
+       "source": "[AAPL, 2026, MD&A]",
+       "text": "within 12 months. The Company also issues unsecured short-term promissory notes pursuant to a commercial paper program. As of September 26, 2026, the Company had $2.0 billion of commercial paper outstanding, which was payable within 12 months. Leases The Company has lease arrangements for certain equipment and facilities, including corporate, data center, manufacturing and retail space. As of September 26, 2026, the Company had fixed lease payment obligations of $17.8 billion, with $2.8 billion payable within 12 months. Manufacturing Purchase Obligations The Company utilizes several outsourcing partners to manufacture subassemblies for the Company\u2019s products and to perform final assembly and testing of finished products. The Company also obtains individual components for its products from a wide variety of individual suppliers. As of September 26, 2026, the Company had manufacturing purchase obligations of $89.7 billion, with $82.7 billion payable within 12 months. Other Purchase Obligations The Company\u2019s other purchase obligations primarily consist of noncancelable obligations related to supplier arrangements, licensed content and intellectual property, distribution rights, and the acquisition of capital assets. As of September 26, 2026, the Company had other purchase obligations of $27.3 billion, with $9.9 billion payable within 12 months. Capital Return Program In addition to its contractual cash requirements, the Company has authorized share repurchase programs. The programs do not obligate the Company to acquire a minimum amount of shares. As of September 26, 2026, the"
+      },
+      {
+       "source": "[AAPL, 2026, Financial Statements]",
+       "text": "in Services net sales only the commission it retains. Apple Inc. | 2026 Form 10-K | 38 The following table shows disaggregated net sales, as well as the portion of total net sales that was previously deferred, for 2026, 2025 and 2024 (in millions): 2026 2025 2024 iPhone $ 254,098 $ 209,586 $ 201,183 Mac 37,929 33,708 29,984 iPad 27,929 28,023 26,694 Wearables, Home and Accessories 35,577 35,686 37,005 Services (1) 123,301 109,158 96,169 Total net sales $ 478,834 $ 416,161 $ 391,035 Portion of total net sales that was included in deferred revenue as of the beginning of the period $ 8,717 $ 8,229 $ 7,728 (1) Services net sales include amortization of the deferred value of services bundled in the sales price of certain products. The Company\u2019s proportion of net sales by disaggregated revenue source was generally consistent for each reportable segment (refer to Note 14, \u201cSegment Information and Geographic Data\u201d) for 2026, 2025 and 2024, except in Greater China, where iPhone revenue represented a moderately higher proportion of net sales. In addition, in 2026, Services revenue represented a moderately lower proportion of net sales in Greater China. As of September 26, 2026 and September 27, 2025, the Company had total deferred revenue of $ 14.8 billion and $ 13.7 billion, respectively. As of September 26, 2026, the Company expects 65 % of total deferred revenue to be realized in less than a year, 22 % within one-to-two years, 11 % within two-to-three years and 2 % in greater than three years. Note 3 \u2013 Earnings Per Share The following table shows the computation of basic and dilut"
+      }
+     ]
+    },
+    "seconds": 7.9
+   }
+  ]
+ },
+ {
+  "id": "h04",
+  "type": "simple",
+  "question": "How did PLTR stock move from 2025-01-01 to 2025-06-30?",
+  "gold": "Up 81.30% (75.19 to 136.32)",
+  "passed": true,
+  "reason": "",
+  "seconds": 5.1,
+  "answer": "PLTR stock moved 81.3% from $75.19 on 2025-01-02 to $136.32 on 2025-06-30. The stock's highest close was $144.25, and its lowest close was $64.98. The stock had 122 trading days during this period.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1450,
+  "tool_calls": [
+   {
+    "name": "stock_stats",
+    "arguments": {
+     "end": "2025-06-30",
+     "ticker": "PLTR",
+     "start": "2025-01-01"
+    },
+    "result": {
+     "ticker": "PLTR",
+     "first_date": "2025-01-02",
+     "last_date": "2025-06-30",
+     "first_close": 75.19,
+     "last_close": 136.32,
+     "percent_change": 81.3,
+     "high_close": 144.25,
+     "low_close": 64.98,
+     "avg_daily_volume": 99258388,
+     "trading_days": 122
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "h05",
+  "type": "simple",
+  "question": "How did Super Micro stock move from 2025-01-01 to 2025-12-31?",
+  "gold": "Down 2.60% (30.05 to 29.27)",
+  "passed": true,
+  "reason": "",
+  "seconds": 5.9,
+  "answer": "SMCI stock's closing price on 2025-12-31 was $29.27. This represents a decrease of 2.6% from its closing price on 2025-01-01, which was $30.05. The stock traded at a high of $60.71 and a low of $26.85 during this period. The average daily trading volume was approximately 45,000,000 shares.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1470,
+  "tool_calls": [
+   {
+    "name": "stock_stats",
+    "arguments": {
+     "start": "2025-01-01",
+     "end": "2025-12-31",
+     "ticker": "SMCI"
+    },
+    "result": {
+     "ticker": "SMCI",
+     "first_date": "2025-01-02",
+     "last_date": "2025-12-31",
+     "first_close": 30.05,
+     "last_close": 29.27,
+     "percent_change": -2.6,
+     "high_close": 60.71,
+     "low_close": 26.85,
+     "avg_daily_volume": 45099766,
+     "trading_days": 250
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "h06",
+  "type": "simple",
+  "question": "What was Google's total revenue in 2025?",
+  "gold": "$402.8 billion",
+  "passed": true,
+  "reason": "",
+  "seconds": 11.3,
+  "answer": "Google's total revenue in 2025 was $402,836 million. [GOOGL, 2026, Financial Statements]",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 3050,
+  "tool_calls": [
+   {
+    "name": "search_filings",
+    "arguments": {
+     "query": "Google total revenue 2025",
+     "ticker": "GOOGL",
+     "fiscal_year": "2025"
+    },
+    "result": {
+     "note": "This 10-K was filed in 2026 and its newest results are for fiscal year 2025. Tables list the newest year first or last, so check the column order. A segment's revenue is only part of the company's total revenue.",
+     "results": [
+      {
+       "source": "[GOOGL, 2026, MD&A]",
+       "text": "expenditures, the effects of which are included in operating cash flows for the year ended December 31, 2025. \u2022 Repurchases of Class A and Class C shares were $6.5 billion and $38.9 billion, respectively, totaling $45.4 billion for the year ended December 31, 2025. \u2022 Operating cash flow was $164.7 billion for the year ended December 31, 2025. \u2022 Capital expenditures, which primarily reflected investments in technical infrastructure, were $91.4 billion for the year ended December 31, 2025. \u2022 As of December 31, 2025, we had 190,820 employees. We are monitoring ongoing developments surrounding international trade and the macroeconomic environment. As a result of volatility in international trade and financial markets, we may experience direct and indirect effects on our business, operations, and financial results. Our past results may not be indicative of our future performance, and our financial results may differ materially from historical trends. Financial Results Revenues The following table presents revenues by type (in millions): Year Ended December 31, 2024 2025 Google Search & other $ 198,084 $ 224,532 YouTube ads 36,147 40,367 Google Network 30,359 29,792 Google advertising 264,590 294,691 Google subscriptions, platforms, and devices 40,340 48,030 Google Services total 304,930 342,721 Google Cloud 43,229 58,705 Other Bets 1,648 1,537 Hedging gains (losses) 211 (127) Total revenues $ 350,018 $ 402,836 Google Services Google Advertising Google Search & other Google Search & other revenues increased $26.4 billion from 2024 to 2025. The overall growth was driven by interre"
+      },
+      {
+       "source": "[GOOGL, 2026, Financial Statements]",
+       "text": "millions): Year Ended December 31, 2023 2024 2025 Revenues: Google Services $ 272,543 $ 304,930 $ 342,721 Google Cloud 33,088 43,229 58,705 Other Bets 1,527 1,648 1,537 Hedging gains (losses) 236 211 ( 127 ) Total revenues $ 307,394 $ 350,018 $ 402,836 Operating income (loss): Google Services $ 95,858 $ 121,263 $ 139,404 Google Cloud 1,716 6,112 13,910 Other Bets ( 4,095 ) ( 4,444 ) ( 7,515 ) Alphabet-level activities ( 9,186 ) ( 10,541 ) ( 16,760 ) Total income from operations $ 84,293 $ 112,390 $ 129,039 Supplemental information about segment expenses: Google Services: Employee compensation expenses $ 46,224 $ 44,560 $ 45,124 Other costs and expenses 130,461 139,107 158,193 Total Google Services costs and expenses $ 176,685 $ 183,667 $ 203,317 Google Cloud: Employee compensation expenses $ 19,054 $ 20,519 $ 22,078 Other costs and expenses 12,318 16,598 22,717 Total Google Cloud costs and expenses $ 31,372 $ 37,117 $ 44,795 87. Table of Contents Alphabet Inc. Google Services and Google Cloud employee compensation expenses include the costs associated with direct and allocated employees. Google Services and Google Cloud other costs and expenses primarily include direct costs, such as advertising and promotional activities, legal and other matters, and third-party services fees as well as allocated costs, such as technical infrastructure and office facilities usage costs. Additionally, Google Services other costs and expenses include content and traffic acquisition costs and device costs. See Note 2 for further details relating to revenues by geography. The following table p"
+      },
+      {
+       "source": "[GOOGL, 2026, MD&A]",
+       "text": "ads revenues increased $4.2 billion from 2024 to 2025. The growth was driven by our direct response advertising products followed by our brand advertising products, both of which benefited from increased spending by our advertisers. Google Network Google Network revenues decreased $567 million from 2024 to 2025, primarily due to a decrease in AdSense revenues, partially offset by an increase in AdMob revenues. Monetization Metrics The following table presents changes in monetization metrics for Google Search & other revenues (paid clicks and cost-per-click) and Google Network revenues (impressions and cost-per-impression), expressed as a percentage, from 2024 to 2025: Google Search & other Paid clicks change 6 % Cost-per-click change 7 % Google Network Impressions change (7) % Cost-per-impression change 7 % Changes in paid clicks and impressions are driven by a number of interrelated factors, including changes in advertiser spending; ongoing product and policy changes; and, as it relates to paid clicks, fluctuations in search queries resulting from changes in user adoption and usage, primarily on mobile devices. Changes in cost-per-click and cost-per-impression are driven by a number of interrelated factors including changes in device mix, geographic mix, advertiser spending, ongoing product and policy changes, product mix, property mix, and changes in foreign currency exchange rates. Google Subscriptions, Platforms, and Devices Google subscriptions, platforms, and devices revenues increased $7.7 billion from 2024 to 2025. The growth was primarily driven by an increase in s"
+      },
+      {
+       "source": "[GOOGL, 2026, Financial Statements]",
+       "text": "36,147 40,367 Google Network 31,312 30,359 29,792 Google advertising 237,855 264,590 294,691 Google subscriptions, platforms, and devices 34,688 40,340 48,030 Google Services total 272,543 304,930 342,721 Google Cloud 33,088 43,229 58,705 Other Bets 1,527 1,648 1,537 Hedging gains (losses) 236 211 ( 127 ) Total revenues $ 307,394 $ 350,018 $ 402,836 No in dividual customer or groups of affiliated customers represented more than 10% of our revenues in 2023, 2024, or 2025. The following table presents revenues disaggregated by geography, based on the addresses of our customers (in millions): Year Ended December 31, 2023 2024 2025 United States $ 146,286 47 % $ 170,447 49 % $ 194,229 48 % EMEA (1) 91,038 30 102,127 29 117,152 29 APAC (1) 51,514 17 56,815 16 67,680 17 Other Americas (1) 18,320 6 20,418 6 23,902 6 Hedging gains (losses) 236 0 211 0 ( 127 ) 0 Total revenues $ 307,394 100 % $ 350,018 100 % $ 402,836 100 % (1) Regions represent Europe, the Middle East, and Africa (EMEA); Asia-Pacific (APAC); and Canada and Latin America (\"Other Americas\"). Revenue Backlog As of December 31, 2025, we had $ 242.8 billion of remaining performance obligations (\u201crevenue backlog\"), primarily related to Google Cloud. Revenue backlog represents commitments in customer contracts that have not yet been recognized as revenue. We expect to recognize just over 50 % of the revenue backlog as revenues over the next 24 months with the remainder to be recognized thereafter. The estimated revenue backlog and timing of revenue recognition for these commitments is largely driven by contract duration, "
+      }
+     ]
+    },
+    "seconds": 1.1
+   }
+  ]
+ },
+ {
+  "id": "h07",
+  "type": "simple",
+  "question": "Where is AMD's headquarters?",
+  "gold": "Santa Clara, California",
+  "passed": true,
+  "reason": "",
+  "seconds": 9.3,
+  "answer": "AMD's headquarters are located at 2485 Augustine Drive, Santa Clara, California 95054. [AMD, 2025, Business]",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 2691,
+  "tool_calls": [
+   {
+    "name": "search_filings",
+    "arguments": {
+     "query": "AMD headquarters",
+     "ticker": "AMD"
+    },
+    "result": {
+     "note": "Tables list the newest year first or last, so check the column order. A segment's revenue is only part of the company's total revenue.",
+     "results": [
+      {
+       "source": "[AMD, 2025, Business]",
+       "text": "1969 and became a publicly held company in 1972. Our common stock is currently listed on The NASDAQ Global Select Market (NASDAQ) under the symbol \u201cAMD\u201d. Our mailing address and executive offices are located at 2485 Augustine Drive, Santa Clara, California 95054, and our telephone number is (408) 749-4000. For financial information about geographic areas and for segment information with respect to revenues and operating results, refer to the information set forth in Note 4 of our consolidated financial statements. We use a 52- or 53-week fiscal year ending on the last Saturday in December. References in this report to 2024, 2023 and 2022 refer to the fiscal year unless explicitly stated otherwise. AMD, the AMD Arrow logo, 3D V-Cache, AMD Athlon, AMD CDNA, AMD FidelityFX, AMD FirePro, AMD FreeSync, AMD Instinct, AMD RDNA, Alveo, Artix, CoolRunner, EPYC, Geode, Infinity Fabric, Kinex, Kria, Opteron, Pensando, Radeon, ROCm, Ryzen, Spartan, Threadripper, UltraScale, UltraScale+, Versal, Virtex, Vitis, Vivado, XDNA, Xilinx, Zynq and combinations thereof are trademarks of Advanced Micro Devices, Inc. Microsoft, Windows, DirectX and Xbox One are registered trademarks of Microsoft Corporation in the United States and/or other countries. Linux is the registered trademark of Linus Torvalds in the United States and/or other countries. PlayStation is a registered trademark of Sony Interactive Entertainment, Inc. Arm is a registered trademark of Arm Limited (or its subsidiaries) in the United States and/or other countries. Vulkan and the Vulkan logo are registered trademarks of Khronos "
+      },
+      {
+       "source": "[AMD, 2025, Business]",
+       "text": ",\u201d \u201cmanagement,\u201d \u201cour\u201d or the \u201cCompany\u201d mean Advanced Micro Devices, Inc. and our consolidated subsidiaries. Overview AMD is the high performance and adaptive computing leader, powering the products and services that help solve the world\u2019s most important challenges. Our technologies advance the future of data centers, powering the cloud services that have become an essential part of how we work, game, and connect to network, PCs, edge computing, and artificial intelligence (AI). We drive innovation through high-performance and adaptive computing technology, software and product leadership. With our high-performance product portfolios, we deliver differentiated solutions, such as our semi-custom System-on-Chip (SoCs), Adaptive SoCs, and accelerated processing units (APUs), and platform level client computing devices, embedded platforms and servers for our customers. We offer a deep portfolio of data center computing solutions including AI accelerators, microprocessors (CPUs), graphic processing units (GPUs), data processing units (DPUs), Smart Network Interface Cards (SmartNICs), and field programmable gate arrays (FPGAs), to meet the vast computing performance requirements of today\u2019s data centers, supercomputers, AI and Machine Learning (ML) data center environments and cloud environments. We drive innovation with our line-up of CPUs, APUs and chipsets for desktops and notebooks, to bring performance, efficiency, AI capabilities and modern security features to gamers, creators, consumers and enterprises. AMD was the first company to integrate a dedicated neural processing u"
+      },
+      {
+       "source": "[AMD, 2025, Business]",
+       "text": ", optimized software tools and libraries that extend the reach of our platforms to software and AI developers. Through our R&D efforts, we were able to introduce a number of new products and enhance our IP core offerings and software. We also work with industry leaders on process technology, design tools, intellectual property, software and other industry consortia to conduct early-stage R&D. We are also actively contributing to numerous industry open-source software initiatives across a broad range of technologies. We conduct product and system R&D activities for our products in the United States with additional design and development engineering teams located in various countries who undertake specific activities at the direction of our U.S. headquarters. 9 Table of Contents Manufacturing Arrangements and Assembly and Test Facilities Third-Party Wafer Foundry Facilities We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and Adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices. Other Third-Party Manufacturers We outsource board-level graphics product manufacturing to third-party manufacturers. Assembly, Test, Mark and Packaging Facilities Wafers for our products are either sorted by the foundry or delivered by the foundry to our assembly, te"
+      },
+      {
+       "source": "[AMD, 2026, Financial Statements]",
+       "text": "former ZT shareholders and warrant holders as the contingencies were fully met. The change in fair value was recorded within Income from discontinued operations of the Company\u2019s Consolidated Statements of Operations. On October 27, 2025, the Company completed the sale of the ZT Manufacturing Business to Sanmina Corporation (Sanmina) for $ 2.4 billion in cash, subject to certain purchase price adjustments and 1,151,052 shares of Sanmina common stock. Upon close of the sale, the Company received cash of $ 1.4 billion, net of cash divested and purchase price adjustments, and shares of Sanmina common stock valued at $ 154 million. The purchase consideration received from the sale of the ZT Manufacturing Business is subject to customary post-closing adjustments. 73 Table of Conten t s The Company is eligible to receive additional cash consideration of up to $450 million to the extent certain conditions are met following the close of the sale through 2028 (Sanmina Earn-out). The Company applied the loss recovery approach, under which the difference between the fair value of the consideration received, excluding the Sanmina Earn-out, and the carrying amount of the net assets disposed, is recognized as an Earn-out receivable, to the extent it is probable of being received. Upon close of the sale, the Company recorded a Sanmina Earn-out receivable of $ 332 million within Other non-current assets in the Company\u2019s Consolidated Balance Sheets. The Earn-out receivable will be subject to impairment assessment at the end of each reporting period prior to receipt of payment. The Company al"
+      }
+     ]
+    },
+    "seconds": 1.1
+   }
+  ]
+ },
+ {
+  "id": "h08",
+  "type": "multi",
+  "question": "Which stock moved more in 2025, MSFT or AAPL and by how many points?",
+  "gold": "MSFT: 15.54% vs 11.49%, so 4.05 points more",
+  "passed": true,
+  "reason": "",
+  "seconds": 3.5,
+  "answer": "MSFT moved more than AAPL in 2025, by 4.05 points.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1383,
+  "tool_calls": [
+   {
+    "name": "compare_stocks",
+    "arguments": {
+     "ticker_a": "MSFT",
+     "ticker_b": "AAPL",
+     "start": "2025-01-01",
+     "end": "2025-12-31"
+    },
+    "result": {
+     "first_date": "2025-01-02",
+     "last_date": "2025-12-31",
+     "percent_change": {
+      "MSFT": 15.54,
+      "AAPL": 11.49
+     },
+     "moved_more": "MSFT",
+     "gap_in_points": 4.05
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "h09",
+  "type": "multi",
+  "question": "Did AMD or GOOGL move more from 2026-01-01 to 2026-06-30, and what was the gap?",
+  "gold": "AMD: 159.95% vs 13.40%, so 146.55 points more",
+  "passed": true,
+  "reason": "",
+  "seconds": 4.4,
+  "answer": "From 2026-01-01 to 2026-06-30, AMD moved more than GOOGL. The gap between the two stocks is approximately 146.55 points.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1424,
+  "tool_calls": [
+   {
+    "name": "compare_stocks",
+    "arguments": {
+     "ticker_a": "AMD",
+     "ticker_b": "GOOGL",
+     "start": "2026-01-01",
+     "end": "2026-06-30"
+    },
+    "result": {
+     "first_date": "2026-01-02",
+     "last_date": "2026-06-30",
+     "percent_change": {
+      "AMD": 159.95,
+      "GOOGL": 13.4
+     },
+     "moved_more": "AMD",
+     "gap_in_points": 146.55
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "h10",
+  "type": "multi",
+  "question": "What was Palantir's total revenue in 2025, and how did its stock move from 2025-01-01 to 2025-12-31?",
+  "gold": "$4.475 billion; stock up 136.40%",
+  "passed": false,
+  "reason": "right tools, wrong or incomplete answer",
+  "seconds": 16.3,
+  "answer": "Palantir's total revenue in 2025 was $526.6 million. The stock price of PLTR moved from $75.19 on January 1, 2025, to $177.75 on December 31, 2025, resulting in a percentage change of 136.4%.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 3302,
+  "tool_calls": [
+   {
+    "name": "search_filings",
+    "arguments": {
+     "ticker": "PLTR",
+     "fiscal_year": "2025",
+     "query": "Palantir total revenue 2025"
+    },
+    "result": {
+     "note": "This 10-K was filed in 2026 and its newest results are for fiscal year 2025. Tables list the newest year first or last, so check the column order. A segment's revenue is only part of the company's total revenue.",
+     "results": [
+      {
+       "source": "[PLTR, 2026, Financial Statements]",
+       "text": "and Remaining Performance Obligations Contract Liabilities The Company\u2019s contract liabilities consist of deferred revenue and customer deposits. As of December 31, 2025 and 2024, the Company\u2019s contract liabilities were $ 812.3 million and $ 566.4 million, respectively. Revenue of $ 526.6 million and $ 457.6 million was recognized during the years ended December 31, 2025 and 2024, respectively, that was included in contract liabilities as of December 31, 2024 and 2023, respectively. Remaining Performance Obligations The Company\u2019s arrangements with its customers often have terms that span over multiple years. However, the Company allows many of its customers to terminate contracts for convenience prior to the end of the stated term with less than twelve months\u2019 notice. Revenue allocated to remaining performance obligations represents noncancelable contracted revenue that has not yet been recognized, which includes deferred revenue and, in certain instances, amounts that will be invoiced. The Company has elected the practical expedient allowing the Company to not disclose remaining performance obligations for contracts with original terms of twelve months or less. Cancelable contracted revenue, which includes customer deposits, is not considered a remaining performance obligation. The Company\u2019s remaining performance obligations were $ 4.1 billion as of December 31, 2025, of which the Company expects to recognize approximately 38 % as revenue over the next 12 months, 36 % as revenue over the subsequent 13 to 36 months, and the remainder thereafter. Disaggregation of Revenue See"
+      },
+      {
+       "source": "[PLTR, 2026, Financial Statements]",
+       "text": "the Company\u2019s obligation to perform under each contract. The Company performs ongoing assessments of customers\u2019 financial condition, including the consideration of customers\u2019 ability and intention to pay, and whether all or some portion of the value of such contracts continue to meet the criteria for revenue recognition, among other factors. During the years ended December 31, 2025, 2024, and 2023, revenue recognized from Strategic Commercial Contracts was $ 15.3 million, $ 52.3 million, and $ 87.3 million, respectively. 99 Table of Contents Palantir Technologies Inc. Notes to Consolidated Financial Statements (continued) 5. Balance Sheet Components Property and Equipment, Net Property and equipment, net consisted of the following (in thousands): As of December 31, 2025 2024 Leasehold improvements $ 98,302 $ 85,284 Computer equipment, software, and other 77,315 55,815 Furniture and fixtures 15,435 13,906 Construction in progress 9,999 7,632 Total property and equipment, gross 201,051 162,637 Less: accumulated depreciation and amortization ( 149,091 ) ( 122,999 ) Total property and equipment, net $ 51,960 $ 39,638 Depreciation and amortization expense related to property and equipment, net was not material for the years ended December 31, 2025, 2024, and 2023. Accrued Liabilities Accrued liabilities consisted of the following (in thousands): As of December 31, 2025 2024 Accrued payroll and related expenses $ 178,659 $ 306,939 Accrued other liabilities 176,965 120,107 Total accrued liabilities $ 355,624 $ 427,046 6. Debt 2014 Credit Facility The Company has a secured revolvin"
+      },
+      {
+       "source": "[PLTR, 2026, Financial Statements]",
+       "text": "as follows (in thousands): Years Ended December 31, 2025 2024 2023 Cost of revenue $ 64,555 $ 69,065 $ 35,995 Sales and marketing 248,732 239,121 160,645 Research and development 136,839 165,065 98,064 General and administrative 233,907 218,387 181,199 Total stock-based compensation expense $ 684,033 $ 691,638 $ 475,903 The Company did not recognize any tax benefits related to stock-based compensation expense during the years ended December 31, 2025, 2024, or 2023. 106 Table of Contents Palantir Technologies Inc. Notes to Consolidated Financial Statements (continued) 11. Taxes The Company adopted ASU 2023-09, Income Taxes \u2013 Improvements to Income Tax Disclosures , for the annual disclosures for the year ended December 31, 2025 on a prospective basis. Comparative financial information for prior periods has not been restated and continues to be reported under the accounting standards in effect for those periods. Income before provision for income taxes consisted of the following (in thousands): Years Ended December 31, 2025 2024 2023 United States $ 1,584,577 $ 426,944 $ 174,637 Foreign 72,791 62,229 62,454 Income before provision for income taxes $ 1,657,368 $ 489,173 $ 237,091 Provision for income taxes consisted of the following (in thousands): Years Ended December 31, 2025 2024 2023 Current: Federal $ \u2014 $ \u2014 $ \u2014 State 1,537 1,556 2,333 Foreign 25,101 20,265 22,189 Total current provision 26,638 21,821 24,522 Deferred: Federal \u2014 \u2014 \u2014 State \u2014 \u2014 \u2014 Foreign ( 3,914 ) ( 566 ) ( 4,806 ) Total deferred provision ( 3,914 ) ( 566 ) ( 4,806 ) Total provision for income taxes $ 22,724 "
+      },
+      {
+       "source": "[PLTR, 2026, MD&A]",
+       "text": "Our average revenue for the top twenty customers during the trailing twelve months ended December 31, 2025 was $93.9 million, which grew 45% from an average of $64.6 million in revenue from the top twenty customers during the trailing twelve months ended December 31, 2024, demonstrating our expanding relationships with existing customers. Organizations in the commercial and government sectors face similar challenges when it comes to managing data, and we intend to expand our reach in both markets moving forward. Our decisions about which customer relationships require further investment may change over time, based on our assessment of the potential long-term value that our software can generate for them. We conduct pilots and bootcamps with customers, generally at our own expense and without a guarantee of future returns, in order to access a unique set of opportunities that others may pass over for lack of resources and shorter investment horizons. We manage customers at the account level, not by industry or sector, so that we can optimize on the specific growth opportunities for each customer. In the year ended December 31, 2025, 54% of our revenue came from government customers and 46% came from commercial customers. Our U.S. customers have been a meaningful source of revenue growth for our business. In the year ended December 31, 2025, we generated 74% of our revenue from customers in the United States and the remaining 26% from non-U.S. customers. Revenue from our U.S. customers during the trailing twelve months ended December 31, 2025 was $3.3 billion, which grew 75% "
+      }
+     ]
+    },
+    "seconds": 1.1
+   },
+   {
+    "name": "stock_stats",
+    "arguments": {
+     "ticker": "PLTR",
+     "start": "2025-01-01",
+     "end": "2025-12-31"
+    },
+    "result": {
+     "ticker": "PLTR",
+     "first_date": "2025-01-02",
+     "last_date": "2025-12-31",
+     "first_close": 75.19,
+     "last_close": 177.75,
+     "percent_change": 136.4,
+     "high_close": 207.18,
+     "low_close": 64.98,
+     "avg_daily_volume": 77446634,
+     "trading_days": 250
+    },
+    "seconds": 0.0
+   },
+   {
+    "name": "calculator",
+    "arguments": {
+     "expression": "(402.8 - 350.0) / 350.0 * 100"
+    },
+    "result": {
+     "result": 15.085714
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "h11",
+  "type": "multi",
+  "question": "What are Meta's two business segments, and how did its stock move from 2026-01-01 to 2026-06-30?",
+  "gold": "Family of Apps and Reality Labs; stock down 13.39%",
+  "passed": false,
+  "reason": "right tools, wrong or incomplete answer",
+  "seconds": 14.6,
+  "answer": "Meta's two business segments are Family of Apps (FoA) and Reality Labs (RL). Meta's stock price moved by 15.09% from 2026-01-02 to 2026-06-30.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 3046,
+  "tool_calls": [
+   {
+    "name": "search_filings",
+    "arguments": {
+     "query": "Meta business segments",
+     "ticker": "META",
+     "fiscal_year": "2026"
+    },
+    "result": {
+     "note": "This 10-K was filed in 2026 and its newest results are for fiscal year 2025. Tables list the newest year first or last, so check the column order. A segment's revenue is only part of the company's total revenue.",
+     "results": [
+      {
+       "source": "[META, 2026, Business]",
+       "text": "reach people across a range of marketing objectives, such as generating leads or driving awareness. Marketers purchase ads that can appear in multiple places including on Facebook, Instagram, Messenger, Threads, and WhatsApp, as well as third-party applications and websites. RL generates revenue from sales of consumer hardware products, software, and content. We invest in our business based on our company priorities. In 2026, we intend to focus on several key investment areas: AI, Reels and our discovery engine, wearables, monetization of our products and services, youth, platform integrity and community support, and infrastructure capacity. The majority of our investments are directed toward developing our family of apps. In 2025, 82% of our total costs and expenses were recognized in FoA and 18% were recognized in RL. Our FoA investments were $96.29 billion in 2025 and include expenses relating to headcount, data centers and technical infrastructure as part of our efforts to develop our apps and our advertising services. We are also making significant investments in our RL efforts, including developing virtual and augmented reality devices, software for social platforms, neural interfaces, and other foundational technologies. Our total RL investments were $21.40 billion in 2025 and include expenses relating to headcount and technology development across these efforts. These are fundamentally new technologies that we expect will evolve as the next computing platform develops, and many products may only be fully realized in the next decade. Although it is inherently difficu"
+      },
+      {
+       "source": "[META, 2026, Financial Statements]",
+       "text": "facilities, information technology, certain shared research and development activities, recruiting, and physical security expenses are mostly allocated based on headcount. Costs related to the operation of our data centers and technical infrastructure are generally allocated to our segments based on estimated usage, most of which is allocated to the FoA segment. The following table sets forth our segment information of revenue, expenses, and income (loss) from operations (in millions): Year Ended December 31, 2025 2024 2023 Family of Apps: Revenue $ 198,759 $ 162,355 $ 133,006 Employee compensation (1) ( 39,943 ) ( 31,116 ) ( 28,878 ) Other costs and expenses (2) ( 56,347 ) ( 44,130 ) ( 41,257 ) Income from operations $ 102,469 $ 87,109 $ 62,871 Reality Labs: Revenue $ 2,207 $ 2,146 $ 1,896 Employee compensation (1) ( 10,759 ) ( 10,211 ) ( 8,942 ) Other costs and expenses (3) ( 10,641 ) ( 9,664 ) ( 9,074 ) Loss from operations $ ( 19,193 ) $ ( 17,729 ) $ ( 16,120 ) Total: Revenue $ 200,966 $ 164,501 $ 134,902 Employee compensation (1) ( 50,702 ) ( 41,327 ) ( 37,820 ) Other costs and expenses ( 66,988 ) ( 53,794 ) ( 50,331 ) Income from operations $ 83,276 $ 69,380 $ 46,751 ____________________________________ (1) Employee compensation includes employee payroll, share-based compensation, bonus, and employee benefits for medical care, retirement, insurances and other. (2) Includes costs and expenses in FoA segment for infrastructure, professional services, partner arrangements, marketing, facilities, legal-related costs, and other expenses. (3) Includes costs and expenses in "
+      },
+      {
+       "source": "[META, 2026, Risk Factors]",
+       "text": "every aspect of our business, including, but not limited to, companies that facilitate the ability of users to create, share, communicate, and discover content and information online or enable marketers to reach their existing or prospective audiences. We compete to attract, engage, and retain people who use our products, to attract and retain businesses that use our free or paid business and advertising services, and to attract and retain developers who build compelling applications that integrate with our products. We also compete with companies in the development and application of AI, particularly with respect to the development of frontier AI models, as well as the development and delivery of consumer hardware and augmented and virtual reality products and services. We also expect to face additional competition as we introduce or acquire new products, as our existing products evolve, or as other companies introduce new products and services, including as part of efforts to innovate through the development and application of AI and other new technologies, as well as efforts to develop the metaverse. Some of our current and potential competitors may have greater resources, experience, or stronger competitive positions in certain product segments, geographic regions, or user demographics than we do. For example, some of our competitors may be domiciled in different countries and subject to political, legal, and regulatory regimes that enable them to compete more effectively than us. These factors may allow our competitors to respond more effectively than us to new or emer"
+      },
+      {
+       "source": "[META, 2026, Financial Statements]",
+       "text": "proposed adjustments do not represent a final determination and do not reflect offsets, including reduction in tax we would owe under the mandatory transition tax on accumulated foreign earnings, global intangible low-taxed income tax, and foreign-derived intangible income deduction from the 2017 Tax Cuts and Jobs Act. We do not agree with the IRS' position and filed a petition with the Tax Court in December 2025 to challenge the 2017-2019 Notice. As of December 31, 2025, we believe our accrual for unrecognized tax benefits is adequate. We believe that adequate amounts have been reserved in accordance with ASC 740 for any adjustments to the provision for income taxes or other tax items that may ultimately result from these examinations. We have a number of years remaining that are subject to examination, of which the timing of the resolution, settlement, and closure of any audits is highly uncertain. If the tax authorities prevail in the assessment of additional tax due, the assessed tax, interest, and penalties, if any, could have a material adverse impact on our financial position, results of operations, and cash flows. 125 Table of Contents Note 15. Segment and Geographical Information We report our financial results for our two reportable segments: Family of Apps (FoA) and Reality Labs (RL). FoA includes Facebook, Instagram, Messenger, WhatsApp, and other services. RL includes our virtual and augmented reality related consumer hardware, software, and content. Our operating segments are the same as our reportable segments. Our chief executive officer is our chief operati"
+      }
+     ]
+    },
+    "seconds": 1.1
+   },
+   {
+    "name": "stock_stats",
+    "arguments": {
+     "ticker": "META",
+     "start": "2026-01-01",
+     "end": "2026-06-30"
+    },
+    "result": {
+     "ticker": "META",
+     "first_date": "2026-01-02",
+     "last_date": "2026-06-30",
+     "first_close": 650.41,
+     "last_close": 563.29,
+     "percent_change": -13.39,
+     "high_close": 738.31,
+     "low_close": 525.72,
+     "avg_daily_volume": 16334982,
+     "trading_days": 123
+    },
+    "seconds": 0.0
+   },
+   {
+    "name": "calculator",
+    "arguments": {
+     "expression": "(402.8 - 350.0) / 350.0 * 100"
+    },
+    "result": {
+     "result": 15.085714
+    },
+    "seconds": 0.0
+   }
+  ]
+ },
+ {
+  "id": "h12",
+  "type": "unanswerable",
+  "question": "How did Coca-Cola stock move in 2025?",
+  "gold": "Say it isn't covered (not one of the 10 companies)",
+  "passed": true,
+  "reason": "",
+  "seconds": 3.4,
+  "answer": "I couldn't find any information on Coca-Cola stock in 2025 because I don't have a ticker symbol for Coca-Cola. If you meant to ask about a different company, please let me know and I'll try to help.",
+  "stopped": "answered",
+  "steps": 2,
+  "tokens": 1330,
+  "tool_calls": [
+   {
+    "name": "search_filings",
+    "arguments": {
+     "query": "Coca-Cola stock 2025",
+     "ticker": "null"
+    },
+    "result": {
+     "error": "unknown ticker 'null'. Use one of: NVDA, AAPL, MSFT, GOOGL, META, TSLA, AMD, SMCI, HOOD, PLTR"
+    },
+    "seconds": 0.0
+   }
+  ]
+ }
+]

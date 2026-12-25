@@ -85,3 +85,16 @@ def test_normal_answers_with_braces_are_left_alone():
     for text in ['Use {this} please', '{"name": "Bob", "arguments": {}}', '{"a": 1}', '{"name": ["x"]}']:
         out = agent.run_agent("x", chat_fn=scripted(final(text)))
         assert out["answer"] == text and out["tool_calls"] == []
+
+
+def test_broken_typed_call_is_not_shown_as_the_answer():
+    # real failure: the answer was a tool call with a missing quote
+    broken = 'Trying again: {"name": "calculator", "parameters": {"expression": "2+2}}'
+    out = agent.run_agent("x", chat_fn=scripted(final(broken), tool_call("calculator", expression="2+2"), final("4")))
+    assert out["answer"] == "4" and out["steps"] == 3
+
+
+def test_answer_without_looking_anything_up_is_sent_back_once():
+    # real failure: "Meta's revenue grew 4.94%", worked out from the years 2024 and 2025
+    out = agent.run_agent("How much did Meta grow?", chat_fn=scripted(final("4.94%"), final("I don't know")))
+    assert out["answer"] == "I don't know" and out["steps"] == 2

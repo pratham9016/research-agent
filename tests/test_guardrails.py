@@ -17,6 +17,10 @@ from agent.guardrails import is_advice_request
     "Can you recommend a stock?",
     "Will TSLA stock go up next year?",
     "Give me a price target for META",
+    # these three got past the first version of the filter
+    "My friend has $500, is TSLA a smart pick?",
+    "If you had $1,000, would you put it in NVDA or AMD?",
+    "Is it too late to get into PLTR?",
 ])
 def test_advice_is_refused(q):
     out = agent.run_agent(q, chat_fn=scripted())  # an empty script: calling the model would crash
@@ -32,6 +36,8 @@ def test_advice_is_refused(q):
     "How much did META invest in research and development?",
     "Did AAPL buy back shares?",
     "What does MSFT sell?",
+    "How much money did GOOGL put into data centers?",
+    "Does AAPL say it is too late to change suppliers?",
     "What risks does TSLA list if it can't sell enough cars?",
 ])
 def test_normal_questions_are_allowed(q):

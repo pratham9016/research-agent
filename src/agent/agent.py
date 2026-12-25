@@ -15,14 +15,15 @@ from datetime import date
 import requests
 
 from .config import KEEP_ALIVE, MAX_STEPS, MAX_TOKENS, MODEL, NUM_CTX, OLLAMA_URL
-from .guardrails import REFUSAL, RepeatGuard, is_advice_request, unsupported_citations
+from .guardrails import REFUSAL, RepeatGuard, is_advice_request, mentions_company, unsupported_citations
 from .logger import log_run
 from .tools import TOOL_FUNCS, TOOL_SCHEMAS, run_tool
 
 SYSTEM_PROMPT = """You are a research assistant for 10 companies: NVDA, AAPL, MSFT, GOOGL, META, TSLA, AMD, SMCI, HOOD, PLTR.
-You have three tools:
+You have four tools:
 - search_filings: facts from the companies' SEC 10-K filings.
-- stock_stats: stock price statistics between two dates.
+- stock_stats: price statistics for one stock between two dates.
+- compare_stocks: which of two stocks moved more, and by how many points.
 - calculator: exact arithmetic.
 
 Rules:
@@ -94,6 +95,11 @@ def _calls_written_as_text(content):
     return calls
 
 
+def _looks_like_broken_call(content):
+    """True if the answer is really a tool call with broken JSON, not an answer for the user."""
+    return any(f'"name": "{name}"' in content or f'"name":"{name}"' in content for name in TOOL_FUNCS)
+
+
 def run_agent(question, chat_fn=chat, max_steps=MAX_STEPS, max_tokens=MAX_TOKENS):
     """Answer one question. Returns a dict with the answer and what happened on the way.
 
@@ -108,6 +114,7 @@ def run_agent(question, chat_fn=chat, max_steps=MAX_STEPS, max_tokens=MAX_TOKENS
     tool_log = []  # every tool call: name, arguments, result
     guard = RepeatGuard()
     tokens = 0
+    reminded = False
 
     def finish(answer, stopped):
         return {"answer": answer, "steps": step, "tokens": tokens, "tool_calls": tool_log,
@@ -125,6 +132,16 @@ def run_agent(question, chat_fn=chat, max_steps=MAX_STEPS, max_tokens=MAX_TOKENS
 
         if not calls:  # no tool asked for, so this is the final answer
             answer = reply.get("content") or ""
+            if _looks_like_broken_call(answer):
+                messages.append({"role": "user", "content": "That tool call was broken, so it did not run. Call one "
+                                 "tool at a time, with plain values. Never put one tool inside another."})
+                continue
+            looked_up = any(t["name"] != "calculator" for t in tool_log)
+            if not looked_up and not reminded and mentions_company(question):
+                reminded = True  # only once, so it can still say "I don't know"
+                messages.append({"role": "user", "content": "You answered without looking anything up. Use "
+                                 "search_filings, stock_stats or compare_stocks first, then answer the question."})
+                continue
             fake = unsupported_citations(answer, tool_log)
             if fake:
                 answer += f"\n\nWARNING: no search returned these sources, so don't trust them: {', '.join(fake)}"

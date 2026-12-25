@@ -1,4 +1,4 @@
-"""The agent's three tools.
+"""The agent's four tools.
 
 A tool is a normal Python function. Two rules:
 1. Check every input yourself. Never trust what the model sends.
@@ -7,7 +7,9 @@ A tool is a normal Python function. Two rules:
 """
 import ast
 import csv
+import inspect
 import operator
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -15,7 +17,7 @@ from pathlib import Path
 from . import config
 from .config import PRICES_CSV, RAG_SRC, TICKERS
 
-MAX_TEXT = 1200  # characters of each filing passage we hand to the model
+MAX_TEXT = 1600  # characters of each filing passage we hand to the model
 
 
 # ---------------------------------------------------------------- helpers
@@ -70,61 +72,73 @@ def _real_retrieve(query, ticker, year, k):
 _retrieve = _real_retrieve  # tests swap this out so they don't need the database
 
 
-def search_filings(query, ticker, year=None, k=4):
+def _filing_year(ticker, fiscal_year):
+    """The filing to search for a fiscal year, kept inside the years we have."""
+    filed = fiscal_year + (ticker in config.FILED_NEXT_YEAR)
+    return min(max(filed, config.FILING_YEARS[0]), config.FILING_YEARS[1])
+
+
+def search_filings(query, ticker, fiscal_year=None):
     """Search one company's 10-K filings and return the best matching passages."""
     if not isinstance(query, str) or not query.strip():
         return {"error": "query must be a non-empty string"}
     t = _clean_ticker(ticker)
     if t is None:
         return _bad_ticker(ticker)
-    year, k = _to_int(year), _to_int(k)
-    if year is not None and (not isinstance(year, int) or not 2000 <= year <= 2100):
-        return {"error": "year must be a whole number like 2026, or left out"}
-    if not isinstance(k, int) or not 1 <= k <= 8:
-        return {"error": "k must be a whole number from 1 to 8"}
-
-    k = min(k, config.MAX_PASSAGES)
-    hits = _retrieve(query.strip(), t, year, k)
+    fiscal_year = _to_int(fiscal_year)
+    if fiscal_year is not None and (not isinstance(fiscal_year, int) or not 2000 <= fiscal_year <= 2100):
+        return {"error": "fiscal_year must be a whole number like 2026, or left out"}
+    filed = _filing_year(t, fiscal_year) if fiscal_year is not None else None
+    hits = _retrieve(query.strip(), t, filed, config.PASSAGES)
     if not hits:
-        return {"results": [], "note": "no passages found; try another year or different words"}
+        return {"results": [], "note": "no passages found; try different words"}
+    note = ("Tables list the newest year first or last, so check the column order. "
+            "A segment's revenue is only part of the company's total revenue.")
+    if filed is not None:
+        covers = filed - (t in config.FILED_NEXT_YEAR)
+        note = f"This 10-K was filed in {filed} and its newest results are for fiscal year {covers}. " + note
     return {
+        "note": note,
         "results": [
-            {"source": f"[{h['ticker']}, {h['year']}, {h['section']}]", "text": h["text"][:MAX_TEXT]}
+            {"source": f"[{h['ticker']}, {h['year']}, {h['section']}]", "text": " ".join(h["text"].split())[:MAX_TEXT]}
             for h in hits
         ]
     }
 
 
 # ------------------------------------------------------- tool 2: stock_stats
-def stock_stats(ticker, start, end):
-    """Price statistics for one stock between two dates (YYYY-MM-DD), using closing prices."""
+def _price_rows(ticker, start, end):
+    """Return (rows, error). Rows are this ticker's days between two dates, oldest first."""
     t = _clean_ticker(ticker)
     if t is None:
-        return _bad_ticker(ticker)
+        return None, _bad_ticker(ticker)
     try:
         d0, d1 = date.fromisoformat(start), date.fromisoformat(end)
     except (TypeError, ValueError):
-        return {"error": "start and end must be dates written like 2025-01-31"}
-    if d0 > d1:
-        return {"error": "start must be on or before end"}
+        return None, {"error": "start and end must be dates written like 2025-01-31"}
+    if d0 >= d1:
+        return None, {"error": "start must be before end. For a whole year, start on January 1 and end on "
+                               "December 31, like 2024-01-01 and 2024-12-31"}
 
     path = Path(PRICES_CSV)
     if not path.exists():
-        return {"error": "price data file not found. Run: PYTHONPATH=src python -m agent.get_prices"}
-
-    rows = []
+        return None, {"error": "price data file not found. Run: PYTHONPATH=src python -m agent.get_prices"}
     with path.open(newline="") as f:
-        for r in csv.DictReader(f):
-            if r["ticker"] == t and d0 <= date.fromisoformat(r["date"]) <= d1:
-                rows.append(r)
+        rows = [r for r in csv.DictReader(f) if r["ticker"] == t and d0 <= date.fromisoformat(r["date"]) <= d1]
     if not rows:
-        return {"error": f"no price rows for {t} between {start} and {end}"}
+        return None, {"error": f"no price rows for {t} between {start} and {end}"}
+    return sorted(rows, key=lambda r: r["date"]), None
 
-    rows.sort(key=lambda r: r["date"])
+
+def stock_stats(ticker, start, end):
+    """Price statistics for one stock between two dates (YYYY-MM-DD), using closing prices."""
+    rows, error = _price_rows(ticker, start, end)
+    if error:
+        return error
     closes = [float(r["close"]) for r in rows]
     volumes = [float(r["volume"]) for r in rows]
     return {
-        "ticker": t,
+        "ticker": rows[0]["ticker"],
         "first_date": rows[0]["date"],
         "last_date": rows[-1]["date"],
         "first_close": round(closes[0], 2),
@@ -137,7 +151,28 @@ def stock_stats(ticker, start, end):
     }
 
 
-# -------------------------------------------------------- tool 3: calculator
+# ---------------------------------------------------- tool 3: compare_stocks
+def compare_stocks(ticker_a, ticker_b, start, end):
+    """Compare two stocks over the same dates. The maths is done here because the
+    small model kept getting it wrong when it had to do the steps itself."""
+    a, b = stock_stats(ticker_a, start, end), stock_stats(ticker_b, start, end)
+    for result in (a, b):
+        if "error" in result:
+            return result
+    if a["ticker"] == b["ticker"]:
+        return {"error": "pick two different tickers"}
+    # "moved more" means the bigger move in either direction, so -20% is a bigger move than +5%
+    bigger = max(a, b, key=lambda x: abs(x["percent_change"]))
+    return {
+        "first_date": a["first_date"],
+        "last_date": a["last_date"],
+        "percent_change": {a["ticker"]: a["percent_change"], b["ticker"]: b["percent_change"]},
+        "moved_more": bigger["ticker"],
+        "gap_in_points": round(abs(a["percent_change"] - b["percent_change"]), 2),
+    }
+
+
+# -------------------------------------------------------- tool 4: calculator
 _BINARY = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
     ast.Div: operator.truediv, ast.Pow: operator.pow, ast.Mod: operator.mod,
@@ -164,6 +199,9 @@ def calculator(expression):
     """Evaluate arithmetic like '(402.8 - 350) / 350 * 100'."""
     if not isinstance(expression, str) or not expression.strip():
         return {"error": "expression must be a non-empty string like '(10 - 8) / 8 * 100'"}
+    if re.search(r"[A-Za-z_]{2,}|\b[A-Za-z]\b", expression):
+        return {"error": "the calculator only takes numbers, not names or other tools. First get the numbers "
+                         "from the other tools, then write them in, like 12.5 - 8.2"}
     if len(expression) > 200:
         return {"error": "expression is too long (the limit is 200 characters)"}
     try:
@@ -178,7 +216,8 @@ def calculator(expression):
 
 
 # ------------------------------------------- what the model sees, and the router
-TOOL_FUNCS = {"search_filings": search_filings, "stock_stats": stock_stats, "calculator": calculator}
+TOOL_FUNCS = {"search_filings": search_filings, "stock_stats": stock_stats,
+              "compare_stocks": compare_stocks, "calculator": calculator}
 
 TOOL_SCHEMAS = [
     {
@@ -194,8 +233,7 @@ TOOL_SCHEMAS = [
                 "properties": {
                     "query": {"type": "string", "description": "What to look for, in plain words"},
                     "ticker": {"type": "string", "description": "One of: " + ", ".join(TICKERS)},
-                    "year": {"type": "integer", "description": "Filing year, e.g. 2026. Leave out to search all."},
-                    "k": {"type": "integer", "description": "How many passages to return (1 to 4). Default 4."},
+                    "fiscal_year": {"type": "integer", "description": "The fiscal year the question asks about, e.g. 2025. Leave out if no year is mentioned."},
                 },
                 "required": ["query", "ticker"],
             },
@@ -206,7 +244,7 @@ TOOL_SCHEMAS = [
         "function": {
             "name": "stock_stats",
             "description": (
-                "Get price statistics for a stock between two dates: first and last closing price, "
+                "Get price statistics for ONE stock between two dates: first and last closing price, "
                 "percent change, high, low and average volume. Use this for how a stock moved."
             ),
             "parameters": {
@@ -223,10 +261,31 @@ TOOL_SCHEMAS = [
     {
         "type": "function",
         "function": {
+            "name": "compare_stocks",
+            "description": (
+                "Compare how much TWO stocks moved over the same dates. Returns both percent changes, which "
+                "one moved more, and the gap in points. Use this for any question about two stocks."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "ticker_a": {"type": "string", "description": "First ticker"},
+                    "ticker_b": {"type": "string", "description": "Second ticker"},
+                    "start": {"type": "string", "description": "Start date, YYYY-MM-DD. For a whole year use January 1."},
+                    "end": {"type": "string", "description": "End date, YYYY-MM-DD. For a whole year use December 31."},
+                },
+                "required": ["ticker_a", "ticker_b", "start", "end"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "calculator",
             "description": (
                 "Do arithmetic exactly. ALWAYS use this for percentages, growth rates and differences "
-                "instead of calculating in your head."
+                "instead of calculating in your head. Only put in real numbers that other tools already "
+                "gave you. Never use letters like x and y, or tool names."
             ),
             "parameters": {
                 "type": "object",
@@ -247,7 +306,7 @@ def run_tool(name, arguments):
         return {"error": "arguments must be an object of named values"}
     try:
         return fn(**arguments)
-    except TypeError as e:  # wrong or missing argument names
-        return {"error": f"bad arguments for {name}: {e}"}
+    except TypeError:  # wrong or missing argument names
+        return {"error": f"bad arguments for {name}. It takes: {', '.join(inspect.signature(fn).parameters)}"}
     except Exception as e:  # noqa: BLE001  (e.g. database is down)
         return {"error": f"{name} failed: {type(e).__name__}: {e}"}
