@@ -1,4 +1,4 @@
-"""The agent's four tools.
+"""The agent's five tools.
 
 A tool is a normal Python function. Two rules:
 1. Check every input yourself. Never trust what the model sends.
@@ -8,13 +8,14 @@ A tool is a normal Python function. Two rules:
 import ast
 import csv
 import inspect
+import logging
 import operator
 import re
 import sys
 from datetime import date
 from pathlib import Path
 
-from . import config
+from . import config, financials
 from .config import PRICES_CSV, RAG_SRC, TICKERS
 
 MAX_TEXT = 1600  # characters of each filing passage we hand to the model
@@ -26,12 +27,15 @@ def _clean_ticker(ticker):
     if not isinstance(ticker, str):
         return None
     t = ticker.strip().upper()
+    t = config.COMPANY_NAMES.get(t.lower(), t)  # "Nvidia" is fine too
     return t if t in config.TICKERS else None
 
 
 def _to_int(value):
     """Small models often send numbers as text ("2026"). Turn those into real numbers.
     Anything that isn't a whole number is returned unchanged, so the checks still catch it."""
+    if isinstance(value, str) and value.strip().lower() in ("", "none", "null"):
+        return None
     if isinstance(value, str) and value.strip().isdecimal():
         return int(value)
     return value
@@ -59,6 +63,7 @@ def _real_retrieve(query, ticker, year, k):
     """Call the Project 5 retriever (company name stripped + reranker)."""
     if str(RAG_SRC) not in sys.path:
         sys.path.insert(0, str(RAG_SRC))
+    logging.getLogger("dotenv").setLevel(logging.ERROR)  # hides "could not parse statement" messages
     # The database password lives in the RAG project's .env, so load it by full path.
     from dotenv import load_dotenv
 
@@ -106,6 +111,40 @@ def search_filings(query, ticker, fiscal_year=None):
     }
 
 
+# ---------------------------------------------------- tool: get_financials
+def _as_text(value):
+    return ", ".join(map(str, value)) if isinstance(value, list) else str(value or "")
+
+
+def get_financials(companies, metrics, start_year=None, end_year=None):
+    """Exact yearly numbers from the 10-Ks, for one or more companies and metrics."""
+    names, wanted = _as_text(companies), _as_text(metrics)
+    tickers = financials.find_tickers(names)
+    if not tickers:
+        return _bad_ticker(names)
+    # "segment: Google Cloud" comes from our own code, everything else from the model
+    found = []
+    for part in re.split(r",(?! Home)", wanted):
+        part = part.strip()
+        if part.startswith("segment: ") or part in financials.METRICS:
+            found.append(part)
+        else:
+            found += financials.find_metrics(part, tickers) or []
+    if not found:
+        segments = [f"{s} revenue" for t in tickers for s in financials.SEGMENTS.get(t, {})]
+        return {"error": f"no such metric: {wanted!r}. Use: {', '.join(financials.METRICS)}"
+                         + (f", {', '.join(segments)}" if segments else "") + ". For anything else use search_filings."}
+    start, end = _to_int(start_year) or None, _to_int(end_year) or None
+    if any(y is not None and not isinstance(y, int) for y in (start, end)):
+        return {"error": "years must be whole numbers like 2025"}
+    if start and end and start > end:
+        start, end = end, start
+    facts, sources = financials.make_facts(tickers, list(dict.fromkeys(found)), start, end)
+    if not facts:
+        return {"error": f"no numbers found for {names} {wanted}. Was the data made? Run: PYTHONPATH=src python -m agent.get_financials"}
+    return {"facts": facts, "sources": sources}
+
+
 # ------------------------------------------------------- tool 2: stock_stats
 def _price_rows(ticker, start, end):
     """Return (rows, error). Rows are this ticker's days between two dates, oldest first."""
@@ -137,13 +176,17 @@ def stock_stats(ticker, start, end):
         return error
     closes = [float(r["close"]) for r in rows]
     volumes = [float(r["volume"]) for r in rows]
+    change = round((closes[-1] / closes[0] - 1) * 100, 2)
     return {
+        "summary": f"{rows[0]['ticker']} stock went {'up' if change >= 0 else 'down'} {abs(change):.2f}%, from ${closes[0]:.2f} on "
+                   f"{rows[0]['date']} to ${closes[-1]:.2f} on {rows[-1]['date']}. "
+                   f"Highest close ${max(closes):.2f}, lowest close ${min(closes):.2f}.",
         "ticker": rows[0]["ticker"],
         "first_date": rows[0]["date"],
         "last_date": rows[-1]["date"],
         "first_close": round(closes[0], 2),
         "last_close": round(closes[-1], 2),
-        "percent_change": round((closes[-1] / closes[0] - 1) * 100, 2),
+        "percent_change": change,
         "high_close": round(max(closes), 2),
         "low_close": round(min(closes), 2),
         "avg_daily_volume": int(sum(volumes) / len(volumes)),
@@ -163,12 +206,15 @@ def compare_stocks(ticker_a, ticker_b, start, end):
         return {"error": "pick two different tickers"}
     # "moved more" means the bigger move in either direction, so -20% is a bigger move than +5%
     bigger = max(a, b, key=lambda x: abs(x["percent_change"]))
+    gap = round(abs(a["percent_change"] - b["percent_change"]), 2)
     return {
+        "summary": f"{bigger['ticker']} moved more. {a['ticker']} {a['percent_change']:+.2f}%, {b['ticker']} "
+                   f"{b['percent_change']:+.2f}%, a gap of {gap:.2f} points ({a['first_date']} to {a['last_date']}).",
         "first_date": a["first_date"],
         "last_date": a["last_date"],
         "percent_change": {a["ticker"]: a["percent_change"], b["ticker"]: b["percent_change"]},
         "moved_more": bigger["ticker"],
-        "gap_in_points": round(abs(a["percent_change"] - b["percent_change"]), 2),
+        "gap_in_points": gap,
     }
 
 
@@ -216,7 +262,7 @@ def calculator(expression):
 
 
 # ------------------------------------------- what the model sees, and the router
-TOOL_FUNCS = {"search_filings": search_filings, "stock_stats": stock_stats,
+TOOL_FUNCS = {"search_filings": search_filings, "get_financials": get_financials, "stock_stats": stock_stats,
               "compare_stocks": compare_stocks, "calculator": calculator}
 
 TOOL_SCHEMAS = [
@@ -225,8 +271,8 @@ TOOL_SCHEMAS = [
         "function": {
             "name": "search_filings",
             "description": (
-                "Search a company's SEC 10-K filings (business, risks, financial results). "
-                "Use this for facts about the company, such as revenue, segments, risks, or leadership."
+                "Search the TEXT of a company's SEC 10-K filings. Use this for facts in words, such as "
+                "products, risks, competitors, segments or leadership. For numbers use get_financials."
             ),
             "parameters": {
                 "type": "object",
@@ -236,6 +282,27 @@ TOOL_SCHEMAS = [
                     "fiscal_year": {"type": "integer", "description": "The fiscal year the question asks about, e.g. 2025. Leave out if no year is mentioned."},
                 },
                 "required": ["query", "ticker"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_financials",
+            "description": (
+                "Get exact numbers from the 10-Ks: revenue, segment revenue, research_and_development, net_income, "
+                "gross_profit, operating_income, margins, diluted_eps, operating_cash_flow, total_assets. Takes several "
+                "companies and metrics at once, and already works out growth and which company grew more."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "companies": {"type": "string", "description": "One or more tickers, separated by commas"},
+                    "metrics": {"type": "string", "description": "One or more metrics, separated by commas"},
+                    "start_year": {"type": "integer", "description": "First fiscal year, only when comparing two years"},
+                    "end_year": {"type": "integer", "description": "The fiscal year asked about"},
+                },
+                "required": ["companies", "metrics"],
             },
         },
     },

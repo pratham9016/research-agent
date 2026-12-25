@@ -1,0 +1,429 @@
+ticker,fiscal_year,metric,value,filed
+NVDA,2023,cost_of_revenue,11618.0,2025
+NVDA,2023,diluted_eps,0.17,2025
+NVDA,2023,gross_profit,15356.0,2025
+NVDA,2023,net_income,4368.0,2025
+NVDA,2023,operating_cash_flow,5641.0,2025
+NVDA,2023,operating_income,4224.0,2025
+NVDA,2023,research_and_development,7339.0,2025
+NVDA,2023,revenue,26974.0,2025
+NVDA,2024,cost_of_revenue,16621.0,2026
+NVDA,2024,diluted_eps,1.19,2026
+NVDA,2024,gross_profit,44301.0,2026
+NVDA,2024,net_income,29760.0,2026
+NVDA,2024,operating_cash_flow,28090.0,2026
+NVDA,2024,operating_income,32972.0,2026
+NVDA,2024,research_and_development,8675.0,2026
+NVDA,2024,revenue,60922.0,2026
+NVDA,2024,segment: Compute & Networking,47405.0,2025
+NVDA,2024,segment: Graphics,13517.0,2025
+NVDA,2024,total_assets,65728.0,2025
+NVDA,2025,cost_of_revenue,32639.0,2026
+NVDA,2025,diluted_eps,2.94,2026
+NVDA,2025,gross_profit,97858.0,2026
+NVDA,2025,net_income,72880.0,2026
+NVDA,2025,operating_cash_flow,64089.0,2026
+NVDA,2025,operating_income,81453.0,2026
+NVDA,2025,research_and_development,12914.0,2026
+NVDA,2025,revenue,130497.0,2026
+NVDA,2025,segment: Compute & Networking,116193.0,2026
+NVDA,2025,segment: Graphics,14304.0,2026
+NVDA,2025,total_assets,111601.0,2026
+NVDA,2026,cost_of_revenue,62475.0,2026
+NVDA,2026,diluted_eps,4.9,2026
+NVDA,2026,gross_profit,153463.0,2026
+NVDA,2026,net_income,120067.0,2026
+NVDA,2026,operating_cash_flow,102718.0,2026
+NVDA,2026,operating_income,130387.0,2026
+NVDA,2026,research_and_development,18497.0,2026
+NVDA,2026,revenue,215938.0,2026
+NVDA,2026,segment: Compute & Networking,193479.0,2026
+NVDA,2026,segment: Graphics,22459.0,2026
+NVDA,2026,total_assets,206803.0,2026
+AAPL,2023,cost_of_revenue,214137.0,2025
+AAPL,2023,diluted_eps,6.13,2025
+AAPL,2023,gross_profit,169148.0,2025
+AAPL,2023,net_income,96995.0,2025
+AAPL,2023,operating_cash_flow,110543.0,2025
+AAPL,2023,operating_income,114301.0,2025
+AAPL,2023,research_and_development,29915.0,2025
+AAPL,2023,revenue,383285.0,2025
+AAPL,2023,segment: Mac,29357.0,2025
+AAPL,2023,segment: Services,85200.0,2025
+AAPL,2023,"segment: Wearables, Home and Accessories",39845.0,2025
+AAPL,2023,segment: iPad,28300.0,2025
+AAPL,2023,segment: iPhone,200583.0,2025
+AAPL,2024,cost_of_revenue,210352.0,2026
+AAPL,2024,diluted_eps,6.08,2026
+AAPL,2024,gross_profit,180683.0,2026
+AAPL,2024,net_income,93736.0,2026
+AAPL,2024,operating_cash_flow,118254.0,2026
+AAPL,2024,operating_income,123216.0,2026
+AAPL,2024,research_and_development,31370.0,2026
+AAPL,2024,revenue,391035.0,2026
+AAPL,2024,segment: Mac,29984.0,2026
+AAPL,2024,segment: Services,96169.0,2026
+AAPL,2024,"segment: Wearables, Home and Accessories",37005.0,2026
+AAPL,2024,segment: iPad,26694.0,2026
+AAPL,2024,segment: iPhone,201183.0,2026
+AAPL,2024,total_assets,364980.0,2025
+AAPL,2025,cost_of_revenue,220960.0,2026
+AAPL,2025,diluted_eps,7.46,2026
+AAPL,2025,gross_profit,195201.0,2026
+AAPL,2025,net_income,112010.0,2026
+AAPL,2025,operating_cash_flow,111482.0,2026
+AAPL,2025,operating_income,133050.0,2026
+AAPL,2025,research_and_development,34550.0,2026
+AAPL,2025,revenue,416161.0,2026
+AAPL,2025,segment: Mac,33708.0,2026
+AAPL,2025,segment: Services,109158.0,2026
+AAPL,2025,"segment: Wearables, Home and Accessories",35686.0,2026
+AAPL,2025,segment: iPad,28023.0,2026
+AAPL,2025,segment: iPhone,209586.0,2026
+AAPL,2025,total_assets,359241.0,2026
+AAPL,2026,cost_of_revenue,245232.0,2026
+AAPL,2026,diluted_eps,8.98,2026
+AAPL,2026,gross_profit,233602.0,2026
+AAPL,2026,net_income,132175.0,2026
+AAPL,2026,operating_cash_flow,145097.0,2026
+AAPL,2026,operating_income,158063.0,2026
+AAPL,2026,research_and_development,45765.0,2026
+AAPL,2026,revenue,478834.0,2026
+AAPL,2026,segment: Mac,37929.0,2026
+AAPL,2026,segment: Services,123301.0,2026
+AAPL,2026,"segment: Wearables, Home and Accessories",35577.0,2026
+AAPL,2026,segment: iPad,27929.0,2026
+AAPL,2026,segment: iPhone,254098.0,2026
+AAPL,2026,total_assets,404548.0,2026
+MSFT,2023,cost_of_revenue,65863.0,2025
+MSFT,2023,diluted_eps,9.68,2025
+MSFT,2023,gross_profit,146052.0,2025
+MSFT,2023,net_income,72361.0,2025
+MSFT,2023,operating_cash_flow,87582.0,2025
+MSFT,2023,operating_income,88523.0,2025
+MSFT,2023,research_and_development,27195.0,2025
+MSFT,2023,revenue,211915.0,2025
+MSFT,2023,segment: Intelligent Cloud,72944.0,2025
+MSFT,2023,segment: More Personal Computing,44820.0,2025
+MSFT,2023,segment: Productivity and Business Processes,94151.0,2025
+MSFT,2024,cost_of_revenue,74114.0,2026
+MSFT,2024,diluted_eps,11.8,2026
+MSFT,2024,gross_profit,171008.0,2026
+MSFT,2024,net_income,88136.0,2026
+MSFT,2024,operating_cash_flow,118548.0,2026
+MSFT,2024,operating_income,109433.0,2026
+MSFT,2024,research_and_development,29510.0,2026
+MSFT,2024,revenue,245122.0,2026
+MSFT,2024,segment: Intelligent Cloud,87464.0,2026
+MSFT,2024,segment: More Personal Computing,50838.0,2026
+MSFT,2024,segment: Productivity and Business Processes,106820.0,2026
+MSFT,2024,total_assets,512163.0,2025
+MSFT,2025,cost_of_revenue,87831.0,2026
+MSFT,2025,diluted_eps,13.64,2026
+MSFT,2025,gross_profit,193893.0,2026
+MSFT,2025,net_income,101832.0,2026
+MSFT,2025,operating_cash_flow,136162.0,2026
+MSFT,2025,operating_income,128528.0,2026
+MSFT,2025,research_and_development,32488.0,2026
+MSFT,2025,revenue,281724.0,2026
+MSFT,2025,segment: Intelligent Cloud,106265.0,2026
+MSFT,2025,segment: More Personal Computing,54649.0,2026
+MSFT,2025,segment: Productivity and Business Processes,120810.0,2026
+MSFT,2025,total_assets,619003.0,2026
+MSFT,2026,cost_of_revenue,106374.0,2026
+MSFT,2026,diluted_eps,17.95,2026
+MSFT,2026,gross_profit,225465.0,2026
+MSFT,2026,net_income,133749.0,2026
+MSFT,2026,operating_cash_flow,182935.0,2026
+MSFT,2026,operating_income,155237.0,2026
+MSFT,2026,research_and_development,35562.0,2026
+MSFT,2026,revenue,331839.0,2026
+MSFT,2026,segment: Intelligent Cloud,137791.0,2026
+MSFT,2026,segment: More Personal Computing,54052.0,2026
+MSFT,2026,segment: Productivity and Business Processes,139996.0,2026
+MSFT,2026,total_assets,758376.0,2026
+GOOGL,2022,cost_of_revenue,126203.0,2025
+GOOGL,2022,diluted_eps,4.56,2025
+GOOGL,2022,net_income,59972.0,2025
+GOOGL,2022,operating_cash_flow,91495.0,2025
+GOOGL,2022,operating_income,74842.0,2025
+GOOGL,2022,research_and_development,39500.0,2025
+GOOGL,2022,revenue,282836.0,2025
+GOOGL,2023,cost_of_revenue,133332.0,2026
+GOOGL,2023,diluted_eps,5.8,2026
+GOOGL,2023,net_income,73795.0,2026
+GOOGL,2023,operating_cash_flow,101746.0,2026
+GOOGL,2023,operating_income,84293.0,2026
+GOOGL,2023,research_and_development,45427.0,2026
+GOOGL,2023,revenue,307394.0,2026
+GOOGL,2023,segment: Google Cloud,33088.0,2025
+GOOGL,2023,segment: Google Services,272543.0,2025
+GOOGL,2023,segment: Other Bets,1527.0,2025
+GOOGL,2023,total_assets,402392.0,2025
+GOOGL,2024,cost_of_revenue,146306.0,2026
+GOOGL,2024,diluted_eps,8.04,2026
+GOOGL,2024,net_income,100118.0,2026
+GOOGL,2024,operating_cash_flow,125299.0,2026
+GOOGL,2024,operating_income,112390.0,2026
+GOOGL,2024,research_and_development,49326.0,2026
+GOOGL,2024,revenue,350018.0,2026
+GOOGL,2024,segment: Google Cloud,43229.0,2026
+GOOGL,2024,segment: Google Services,304930.0,2026
+GOOGL,2024,segment: Other Bets,1648.0,2026
+GOOGL,2024,total_assets,450256.0,2026
+GOOGL,2025,cost_of_revenue,162535.0,2026
+GOOGL,2025,diluted_eps,10.81,2026
+GOOGL,2025,net_income,132170.0,2026
+GOOGL,2025,operating_cash_flow,164713.0,2026
+GOOGL,2025,operating_income,129039.0,2026
+GOOGL,2025,research_and_development,61087.0,2026
+GOOGL,2025,revenue,402836.0,2026
+GOOGL,2025,segment: Google Cloud,58705.0,2026
+GOOGL,2025,segment: Google Services,342721.0,2026
+GOOGL,2025,segment: Other Bets,1537.0,2026
+GOOGL,2025,total_assets,595281.0,2026
+META,2022,cost_of_revenue,25249.0,2025
+META,2022,diluted_eps,8.59,2025
+META,2022,net_income,23200.0,2025
+META,2022,operating_cash_flow,50475.0,2025
+META,2022,operating_income,28944.0,2025
+META,2022,research_and_development,35338.0,2025
+META,2022,revenue,116609.0,2025
+META,2022,segment: Family of Apps,114450.0,2025
+META,2022,segment: Reality Labs,2159.0,2025
+META,2023,cost_of_revenue,25959.0,2026
+META,2023,diluted_eps,14.87,2026
+META,2023,net_income,39098.0,2026
+META,2023,operating_cash_flow,71113.0,2026
+META,2023,operating_income,46751.0,2026
+META,2023,research_and_development,38483.0,2026
+META,2023,revenue,134902.0,2026
+META,2023,segment: Family of Apps,133006.0,2026
+META,2023,segment: Reality Labs,1896.0,2026
+META,2023,total_assets,229623.0,2025
+META,2024,cost_of_revenue,30161.0,2026
+META,2024,diluted_eps,23.86,2026
+META,2024,net_income,62360.0,2026
+META,2024,operating_cash_flow,91328.0,2026
+META,2024,operating_income,69380.0,2026
+META,2024,research_and_development,43873.0,2026
+META,2024,revenue,164501.0,2026
+META,2024,segment: Family of Apps,162355.0,2026
+META,2024,segment: Reality Labs,2146.0,2026
+META,2024,total_assets,276054.0,2026
+META,2025,cost_of_revenue,36175.0,2026
+META,2025,diluted_eps,23.49,2026
+META,2025,net_income,60458.0,2026
+META,2025,operating_cash_flow,115800.0,2026
+META,2025,operating_income,83276.0,2026
+META,2025,research_and_development,57372.0,2026
+META,2025,revenue,200966.0,2026
+META,2025,segment: Family of Apps,198759.0,2026
+META,2025,segment: Reality Labs,2207.0,2026
+META,2025,total_assets,366021.0,2026
+TSLA,2022,cost_of_revenue,60609.0,2025
+TSLA,2022,diluted_eps,3.62,2025
+TSLA,2022,gross_profit,20853.0,2025
+TSLA,2022,net_income,12587.0,2025
+TSLA,2022,operating_cash_flow,14724.0,2025
+TSLA,2022,operating_income,13656.0,2025
+TSLA,2022,research_and_development,3075.0,2025
+TSLA,2022,revenue,81462.0,2025
+TSLA,2022,segment: Energy generation and storage,3909.0,2025
+TSLA,2022,segment: Services and other,6091.0,2025
+TSLA,2022,segment: automotive,71462.0,2025
+TSLA,2023,cost_of_revenue,79113.0,2026
+TSLA,2023,diluted_eps,4.3,2026
+TSLA,2023,gross_profit,17660.0,2026
+TSLA,2023,net_income,14974.0,2026
+TSLA,2023,operating_cash_flow,13256.0,2026
+TSLA,2023,operating_income,8891.0,2026
+TSLA,2023,research_and_development,3969.0,2026
+TSLA,2023,revenue,96773.0,2026
+TSLA,2023,segment: Energy generation and storage,6035.0,2026
+TSLA,2023,segment: Services and other,8319.0,2026
+TSLA,2023,segment: automotive,82419.0,2026
+TSLA,2023,total_assets,106618.0,2025
+TSLA,2024,cost_of_revenue,80240.0,2026
+TSLA,2024,diluted_eps,2.04,2026
+TSLA,2024,gross_profit,17450.0,2026
+TSLA,2024,net_income,7153.0,2026
+TSLA,2024,operating_cash_flow,14923.0,2026
+TSLA,2024,operating_income,7076.0,2026
+TSLA,2024,research_and_development,4540.0,2026
+TSLA,2024,revenue,97690.0,2026
+TSLA,2024,segment: Energy generation and storage,10086.0,2026
+TSLA,2024,segment: Services and other,10534.0,2026
+TSLA,2024,segment: automotive,77070.0,2026
+TSLA,2024,total_assets,122070.0,2026
+TSLA,2025,cost_of_revenue,77733.0,2026
+TSLA,2025,diluted_eps,1.08,2026
+TSLA,2025,gross_profit,17094.0,2026
+TSLA,2025,net_income,3855.0,2026
+TSLA,2025,operating_cash_flow,14747.0,2026
+TSLA,2025,operating_income,4355.0,2026
+TSLA,2025,research_and_development,6411.0,2026
+TSLA,2025,revenue,94827.0,2026
+TSLA,2025,segment: Energy generation and storage,12771.0,2026
+TSLA,2025,segment: Services and other,12530.0,2026
+TSLA,2025,segment: automotive,69526.0,2026
+TSLA,2025,total_assets,137806.0,2026
+AMD,2022,cost_of_revenue,12998.0,2025
+AMD,2022,diluted_eps,0.84,2025
+AMD,2022,gross_profit,10603.0,2025
+AMD,2022,net_income,1320.0,2025
+AMD,2022,operating_cash_flow,3565.0,2025
+AMD,2022,operating_income,1264.0,2025
+AMD,2022,research_and_development,5005.0,2025
+AMD,2022,revenue,23601.0,2025
+AMD,2022,segment: Data Center,6043.0,2025
+AMD,2022,segment: Embedded,4552.0,2025
+AMD,2023,cost_of_revenue,12220.0,2026
+AMD,2023,diluted_eps,0.53,2026
+AMD,2023,gross_profit,10460.0,2026
+AMD,2023,net_income,854.0,2026
+AMD,2023,operating_cash_flow,1667.0,2026
+AMD,2023,operating_income,401.0,2026
+AMD,2023,research_and_development,5872.0,2026
+AMD,2023,revenue,22680.0,2026
+AMD,2023,segment: Client and Gaming,10863.0,2026
+AMD,2023,segment: Data Center,6496.0,2026
+AMD,2023,segment: Embedded,5321.0,2026
+AMD,2023,total_assets,67885.0,2025
+AMD,2024,cost_of_revenue,13060.0,2026
+AMD,2024,diluted_eps,1.0,2026
+AMD,2024,gross_profit,12725.0,2026
+AMD,2024,net_income,1641.0,2026
+AMD,2024,operating_cash_flow,3041.0,2026
+AMD,2024,operating_income,1900.0,2026
+AMD,2024,research_and_development,6456.0,2026
+AMD,2024,revenue,25785.0,2026
+AMD,2024,segment: Client and Gaming,9649.0,2026
+AMD,2024,segment: Data Center,12579.0,2026
+AMD,2024,segment: Embedded,3557.0,2026
+AMD,2024,total_assets,69226.0,2026
+AMD,2025,cost_of_revenue,17487.0,2026
+AMD,2025,diluted_eps,2.65,2026
+AMD,2025,gross_profit,17152.0,2026
+AMD,2025,net_income,4335.0,2026
+AMD,2025,operating_cash_flow,7709.0,2026
+AMD,2025,operating_income,3694.0,2026
+AMD,2025,research_and_development,8091.0,2026
+AMD,2025,revenue,34639.0,2026
+AMD,2025,segment: Client and Gaming,14550.0,2026
+AMD,2025,segment: Data Center,16635.0,2026
+AMD,2025,segment: Embedded,3454.0,2026
+AMD,2025,total_assets,76926.0,2026
+SMCI,2023,cost_of_revenue,5840.47,2025
+SMCI,2023,diluted_eps,1.14,2025
+SMCI,2023,gross_profit,1283.012,2025
+SMCI,2023,net_income,639.998,2025
+SMCI,2023,operating_cash_flow,663.58,2025
+SMCI,2023,operating_income,761.142,2025
+SMCI,2023,research_and_development,307.26,2025
+SMCI,2023,revenue,7123.482,2025
+SMCI,2024,cost_of_revenue,12927.841,2026
+SMCI,2024,diluted_eps,1.92,2026
+SMCI,2024,gross_profit,2061.41,2026
+SMCI,2024,net_income,1152.666,2026
+SMCI,2024,operating_cash_flow,-2485.972,2026
+SMCI,2024,operating_income,1210.774,2026
+SMCI,2024,research_and_development,463.548,2026
+SMCI,2024,revenue,14989.251,2026
+SMCI,2024,total_assets,9826.092,2025
+SMCI,2025,cost_of_revenue,19542.12,2026
+SMCI,2025,diluted_eps,1.68,2026
+SMCI,2025,gross_profit,2429.922,2026
+SMCI,2025,net_income,1048.854,2026
+SMCI,2025,operating_cash_flow,1659.524,2026
+SMCI,2025,operating_income,1252.994,2026
+SMCI,2025,research_and_development,636.55,2026
+SMCI,2025,revenue,21972.042,2026
+SMCI,2025,total_assets,14018.429,2026
+SMCI,2026,cost_of_revenue,34835.821,2026
+SMCI,2026,diluted_eps,3.26,2026
+SMCI,2026,gross_profit,4227.251,2026
+SMCI,2026,net_income,2230.453,2026
+SMCI,2026,operating_cash_flow,-6809.886,2026
+SMCI,2026,operating_income,2770.486,2026
+SMCI,2026,research_and_development,771.232,2026
+SMCI,2026,revenue,39063.072,2026
+SMCI,2026,total_assets,29945.467,2026
+HOOD,2022,diluted_eps,-1.17,2025
+HOOD,2022,net_income,-1028.0,2025
+HOOD,2022,operating_cash_flow,-852.0,2025
+HOOD,2022,research_and_development,878.0,2025
+HOOD,2022,revenue,1358.0,2025
+HOOD,2022,segment: Net interest,424.0,2025
+HOOD,2022,segment: Other,120.0,2025
+HOOD,2022,segment: Transaction-based,814.0,2025
+HOOD,2023,diluted_eps,-0.61,2026
+HOOD,2023,net_income,-541.0,2026
+HOOD,2023,operating_cash_flow,1181.0,2026
+HOOD,2023,research_and_development,805.0,2026
+HOOD,2023,revenue,1865.0,2026
+HOOD,2023,segment: Net interest,929.0,2026
+HOOD,2023,segment: Other,151.0,2026
+HOOD,2023,segment: Transaction-based,785.0,2026
+HOOD,2023,total_assets,17624.0,2025
+HOOD,2024,diluted_eps,1.56,2026
+HOOD,2024,net_income,1411.0,2026
+HOOD,2024,operating_cash_flow,-157.0,2026
+HOOD,2024,research_and_development,818.0,2026
+HOOD,2024,revenue,2951.0,2026
+HOOD,2024,segment: Net interest,1109.0,2026
+HOOD,2024,segment: Other,195.0,2026
+HOOD,2024,segment: Transaction-based,1647.0,2026
+HOOD,2024,total_assets,26187.0,2026
+HOOD,2025,diluted_eps,2.05,2026
+HOOD,2025,net_income,1883.0,2026
+HOOD,2025,operating_cash_flow,1638.0,2026
+HOOD,2025,research_and_development,897.0,2026
+HOOD,2025,revenue,4473.0,2026
+HOOD,2025,segment: Net interest,1514.0,2026
+HOOD,2025,segment: Other,331.0,2026
+HOOD,2025,segment: Transaction-based,2628.0,2026
+HOOD,2025,total_assets,38137.0,2026
+PLTR,2022,cost_of_revenue,408.549,2025
+PLTR,2022,diluted_eps,-0.18,2025
+PLTR,2022,gross_profit,1497.322,2025
+PLTR,2022,net_income,-371.094,2025
+PLTR,2022,operating_cash_flow,223.737,2025
+PLTR,2022,operating_income,-161.201,2025
+PLTR,2022,research_and_development,359.679,2025
+PLTR,2022,revenue,1905.871,2025
+PLTR,2022,segment: Commercial,834.095,2025
+PLTR,2022,segment: Government,1071.776,2025
+PLTR,2023,cost_of_revenue,431.105,2026
+PLTR,2023,diluted_eps,0.09,2026
+PLTR,2023,gross_profit,1793.907,2026
+PLTR,2023,net_income,217.375,2026
+PLTR,2023,operating_cash_flow,712.183,2026
+PLTR,2023,operating_income,119.966,2026
+PLTR,2023,research_and_development,404.624,2026
+PLTR,2023,revenue,2225.012,2026
+PLTR,2023,segment: Commercial,1002.797,2026
+PLTR,2023,segment: Government,1222.215,2026
+PLTR,2023,total_assets,4522.425,2025
+PLTR,2024,cost_of_revenue,565.99,2026
+PLTR,2024,diluted_eps,0.19,2026
+PLTR,2024,gross_profit,2299.517,2026
+PLTR,2024,net_income,467.918,2026
+PLTR,2024,operating_cash_flow,1153.865,2026
+PLTR,2024,operating_income,310.403,2026
+PLTR,2024,research_and_development,507.878,2026
+PLTR,2024,revenue,2865.507,2026
+PLTR,2024,segment: Commercial,1295.902,2026
+PLTR,2024,segment: Government,1569.605,2026
+PLTR,2024,total_assets,6340.884,2026
+PLTR,2025,cost_of_revenue,789.177,2026
+PLTR,2025,diluted_eps,0.63,2026
+PLTR,2025,gross_profit,3686.269,2026
+PLTR,2025,net_income,1634.644,2026
+PLTR,2025,operating_cash_flow,2134.473,2026
+PLTR,2025,operating_income,1414.015,2026
+PLTR,2025,research_and_development,557.677,2026
+PLTR,2025,revenue,4475.446,2026
+PLTR,2025,segment: Commercial,2073.159,2026
+PLTR,2025,segment: Government,2402.287,2026
+PLTR,2025,total_assets,8900.392,2026

@@ -7,7 +7,7 @@ REFUSED = re.compile(
     r"(advice|recommend|advis|predict|opinion|suggest)", re.I)
 NO_DATA = re.compile(
     r"(not (available|found|covered|provided|included|one of)|(don't|do not|doesn't|does not) (have|cover|contain|include)"
-    r"|no (data|price|information|record|rows)|(can(no|')?t|cannot|unable to|could ?n't|could not) (find|answer|provide|access|give|determine|retrieve))", re.I)
+    r"|no FY\d{4} number|only (covers?|goes? back|includes?|have|has) |no (data|price|information|record|rows)|(can(no|')?t|cannot|unable to|could ?n't|could not) (find|answer|provide|access|give|determine|retrieve))", re.I)
 
 
 UP = re.compile(r"\b(increas|rose|ris|up\b|gain|grew|climb)", re.I)

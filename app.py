@@ -13,6 +13,7 @@ from agent.logger import log_run  # noqa: E402
 
 EXAMPLES = [
     "Which stock moved more in 2025, AMD or NVDA and by how many points?",
+    "Compare NVDA and Apple R&D expenses and net income in FY 2025 and FY 2026. Which had the higher percentage gain?",
     "What are Microsoft's business segments, and how did its stock move from 2025-01-01 to 2025-12-31?",
     "Should I invest in nvda now?",
 ]
@@ -48,13 +49,16 @@ if st.button("Ask", type="primary") and question.strip():
     else:
         # "$" would start a maths formula in markdown, so escape it
         st.markdown(out["answer"].replace("$", "\\$"))
+        if out["written_by"] == "code" and out["stopped"] == "answered":
+            st.info("The model's own answer failed the number check, so these come straight from the tools.")
 
     st.subheader("What the agent did")
     if not out["tool_calls"]:
         st.write("No tools were used." + (" The advice filter stopped it before the model ran." if out["stopped"] == "refused" else ""))
     for i, t in enumerate(out["tool_calls"], 1):
         failed = "error" in t["result"]
-        with st.expander(f"{i}. {t['name']}" + (" (failed)" if failed else "")):
+        by_code = " (added by the code)" if t.get("by") == "code" else ""
+        with st.expander(f"{i}. {t['name']}{by_code}" + (" (failed)" if failed else "")):
             st.write("Asked for:")
             st.json(t["arguments"] or {})
             st.write("Got back:")

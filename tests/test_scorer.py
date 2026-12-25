@@ -7,7 +7,7 @@ import pytest
 from scorer import score
 
 EVAL = Path(__file__).parents[1] / "eval"
-TASKS = {t["id"]: t for name in ("tasks.jsonl", "holdout.jsonl") for t in map(json.loads, (EVAL / name).read_text().splitlines())}
+TASKS = {t["id"]: t for name in ("tasks.jsonl", "holdout.jsonl", "holdout2.jsonl") for t in map(json.loads, (EVAL / name).read_text().splitlines())}
 
 
 def out(answer, stopped="answered", calls=()):

@@ -9,8 +9,21 @@ RAG_SRC = Path.home() / "Projects" / "rag-eval-sec" / "src" / "rag"
 # Daily prices (date,ticker,open,close,volume). Made by: PYTHONPATH=src python -m agent.get_prices
 PRICES_CSV = ROOT / "data" / "prices.csv"
 
-COMPANY_NAMES = ["nvidia", "apple", "microsoft", "google", "alphabet", "meta", "tesla", "amd",
-                 "super micro", "supermicro", "robinhood", "palantir"]
+# Main numbers from the 10-Ks. Made by: PYTHONPATH=src python -m agent.get_financials
+FINANCIALS_CSV = ROOT / "data" / "financials.csv"
+
+COMPANY_NAMES = {
+    "nvidia": "NVDA", "apple": "AAPL", "microsoft": "MSFT", "google": "GOOGL", "alphabet": "GOOGL",
+    "meta": "META", "facebook": "META", "tesla": "TSLA", "advanced micro devices": "AMD",
+    "super micro": "SMCI", "supermicro": "SMCI", "robinhood": "HOOD", "palantir": "PLTR",
+}
+# So that "How fast did Azure grow?" counts as a question about Microsoft
+PRODUCTS = {
+    "azure": "MSFT", "xbox": "MSFT", "linkedin": "MSFT", "copilot": "MSFT", "iphone": "AAPL", "ipad": "AAPL", "mac": "AAPL",
+    "youtube": "GOOGL", "android": "GOOGL", "waymo": "GOOGL", "gemini": "GOOGL", "instagram": "META", "whatsapp": "META",
+    "reality labs": "META", "cybertruck": "TSLA", "megapack": "TSLA", "powerwall": "TSLA", "blackwell": "NVDA", "cuda": "NVDA",
+    "ryzen": "AMD", "epyc": "AMD", "radeon": "AMD", "foundry": "PLTR", "gotham": "PLTR",
+}
 TICKERS = ["NVDA", "AAPL", "MSFT", "GOOGL", "META", "TSLA", "AMD", "SMCI", "HOOD", "PLTR"]
 
 # Which 10-K holds a fiscal year's results? These companies end their year in December and file

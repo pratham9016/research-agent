@@ -71,4 +71,4 @@ def test_real_source_gets_no_warning(monkeypatch):
     monkeypatch.setattr(tools, "_retrieve", lambda *a: [hit])
     fake = scripted(tool_call("search_filings", query="segments", ticker="NVDA"),
                     final("Graphics [NVDA, 2026, Business]."))
-    assert "WARNING" not in agent.run_agent("x", chat_fn=fake)["answer"]
+    assert "WARNING" not in agent.run_agent("What are NVDA's segments?", chat_fn=fake)["answer"]

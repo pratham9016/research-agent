@@ -2,7 +2,8 @@
 
 All tasks:   python eval/run_eval.py
 Some tasks:  python eval/run_eval.py t01 t05
-Holdout:     python eval/run_eval.py --holdout   (questions never used while fixing the agent)
+Holdouts:    python eval/run_eval.py --holdout    (12 questions, new at the time of the first fixes)
+             python eval/run_eval.py --holdout2   (15 questions, written after get_financials was added)
 """
 import json
 import sys
@@ -30,6 +31,8 @@ def report(rows):
         lines.append(f"| {kind} | {sum(group)} of {len(group)} |")
     lines += ["", f"Average per task: {sum(r['steps'] for r in rows) / n:.1f} model calls, "
                   f"{sum(r['tokens'] for r in rows) / n:.0f} tokens, {sum(r['seconds'] for r in rows) / n:.0f} seconds"]
+    by_code = sum(r["written_by"] == "code" and r["stopped"] == "answered" for r in rows)
+    lines += ["", f"Answers written by code because the model's own answer failed the checks: {by_code}"]
     failures = Counter(r["reason"] for r in rows if not r["passed"])
     if failures:
         lines += ["", "## Why it failed", "", "| Reason | Times |", "|---|---|"]
@@ -46,9 +49,9 @@ def report(rows):
 
 def main():
     args = sys.argv[1:]
-    holdout = "--holdout" in args
-    args = [a for a in args if a != "--holdout"]
-    tasks = [json.loads(line) for line in (HERE / ("holdout.jsonl" if holdout else "tasks.jsonl")).read_text().splitlines() if line.strip()]
+    name = next((a.removeprefix("--") for a in args if a.startswith("--holdout")), "tasks")
+    args = [a for a in args if not a.startswith("--")]
+    tasks = [json.loads(line) for line in (HERE / f"{name}.jsonl").read_text().splitlines() if line.strip()]
     if args:
         tasks = [t for t in tasks if t["id"] in args]
     if not tasks:
@@ -65,11 +68,11 @@ def main():
         passed, reason = score(task, out)
         seconds = round(time.perf_counter() - start, 1)
         rows.append({**{k: task[k] for k in ("id", "type", "question", "gold")}, "passed": passed, "reason": reason,
-                     "seconds": seconds, **{k: out[k] for k in ("answer", "stopped", "steps", "tokens", "tool_calls")}})
+                     "seconds": seconds, **{k: out[k] for k in ("answer", "stopped", "written_by", "steps", "tokens", "tool_calls")}})
         print(f"    {'PASS' if passed else 'FAIL: ' + reason}  ({seconds}s)", flush=True)
     if not rows:
         return
-    name = f"{'holdout_' if holdout else ''}{config.MODEL.replace(':', '-')}_{datetime.now():%Y-%m-%d_%H%M}.md"
+    name = f"{'' if name == 'tasks' else name + '_'}{config.MODEL.replace(':', '-')}_{datetime.now():%Y-%m-%d_%H%M}.md"
     path = HERE / "results" / name
     path.parent.mkdir(exist_ok=True)
     path.write_text(report(rows))

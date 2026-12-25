@@ -20,6 +20,7 @@ def log_run(question, out, seconds):
         "question": question,
         "answer": out["answer"],
         "stopped": out["stopped"],
+        "written_by": out.get("written_by", "model"),
         "steps": out["steps"],
         "tokens": out["tokens"],
         "seconds": round(seconds, 1),
